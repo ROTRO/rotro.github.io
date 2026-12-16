@@ -34,6 +34,9 @@ interface PlatformItem extends TextItem {
   tag: string;
 }
 
+/** Tools named in the experience and project pages; shown in the home marquee. */
+const STACK = ['Angular', 'NestJS', 'Node.js', 'React', 'Next.js', 'TypeScript', 'Flutter', 'Ionic', 'AWS', 'Docker', 'MongoDB', 'Firebase', 'CI/CD'];
+
 const ICON = {
   viewBox: '0 0 24 24',
   fill: 'none',
@@ -77,6 +80,9 @@ export default async function HomePage({ params }: Props) {
   );
   const platform = t.raw('platform.items') as PlatformItem[];
   const steps = t.raw('banner.steps') as TextItem[];
+  const cards = t.raw('featured.cards') as Record<string, { title?: string }>;
+  /** Card heading: the home-page title when one is written, else the project name. */
+  const cardTitle = (p: { id: string; name: string }) => cards[p.id]?.title ?? p.name;
   const focus = t.raw('focus.items') as FocusItem[];
 
   // Every figure is derived from the site's own data, so it cannot drift from it.
@@ -192,6 +198,16 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <div className="mq" aria-label={t('stackLabel')} role="group">
+          {[0, 1].map((copy) => (
+            <ul className="mq__track" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {STACK.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
 
         <section className="section chapter" data-screen-label="Home — Services">
           <span className="chapter__ghost" aria-hidden="true">01</span>
@@ -318,21 +334,44 @@ export default async function HomePage({ params }: Props) {
                 </Link>
               </div>
             </div>
-            <div className="feat">
-              {featured.map((p, i) => (
-                <Link className="feat__card" href={`/projects/${p.id}`} key={p.id}>
-                  <span className="feat__no">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="feat__kind">{p.kind}</span>
-                  <h3>{p.name}</h3>
-                  <p>{t(`featured.cards.${p.id}.desc`)}</p>
-                  <div className="chips">
-                    {p.stack.slice(0, 4).map((s) => (
-                      <span className="chip" key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <span className="door-cta">{t('featured.enter')} <em>→</em></span>
-                </Link>
-              ))}
+            {/* Stacked list by default; ScrollFx pins it on desktop and swaps the
+                projects one at a time as the page scrolls. */}
+            <div className="pins">
+              <ol className="pins__nav" aria-hidden="true">
+                {featured.map((p, i) => (
+                  <li className={`pins__item${i === 0 ? ' is-active' : ''}`} key={p.id}>
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    {cardTitle(p)}
+                  </li>
+                ))}
+              </ol>
+              <div className="pins__stage">
+                {featured.map((p, i) => (
+                  <article className="pin" key={p.id}>
+                    <div className={`pin__visual${p.cover ? '' : ' pin__visual--type'}`} aria-hidden="true">
+                      {p.cover ? (
+                        <img src={p.cover} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <span className="pin__ghost">{p.tagline.split(' · ')[0]}</span>
+                      )}
+                      <span className="pin__no">{String(i + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}</span>
+                    </div>
+                    <div className="pin__body">
+                      <span className="feat__kind">{p.kind}</span>
+                      <h3>{cardTitle(p)}</h3>
+                      <p>{t(`featured.cards.${p.id}.desc`)}</p>
+                      <div className="chips">
+                        {p.stack.slice(0, 4).map((s) => (
+                          <span className="chip" key={s}>{s}</span>
+                        ))}
+                      </div>
+                      <Link className="arrow-link" href={`/projects/${p.id}`}>
+                        {t('projects.viewCase')}<span className="sr-only"> — {p.name}</span> <span className="arrow">→</span>
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

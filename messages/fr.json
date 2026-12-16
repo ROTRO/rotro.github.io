@@ -178,7 +178,11 @@
           "p": "Je mets en place le pipeline CI/CD et je maintiens le système en production."
         }
       ]
-    }
+    },
+    "projects": {
+      "viewCase": "Voir l’étude de cas"
+    },
+    "stackLabel": "Outils que j’utilise"
   },
   "about": {
     "eyebrow": "À propos · profile.md",

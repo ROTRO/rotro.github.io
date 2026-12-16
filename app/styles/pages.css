@@ -683,3 +683,82 @@ html[data-theme='vaporwave'] .stats { background: linear-gradient(180deg, rgba(2
 .form__status { margin: 0.9rem 0 0; min-height: 1.4em; font-size: 0.92rem; color: var(--accent); }
 .form__status:empty { display: none; }
 .form__status a { color: var(--text); text-decoration: underline; }
+
+/* ---------- tech marquee ---------- */
+.mq {
+  position: relative; z-index: 1; display: flex; overflow: hidden;
+  padding: 1.15rem 0; border-block: 1px solid var(--border); background: var(--bg-1);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.mq__track { list-style: none; margin: 0; padding: 0; display: flex; flex: none; align-items: center; }
+.mq__track li {
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+}
+.mq__track li::after { content: '✦'; margin: 0 1.6rem; color: var(--accent); font-size: 0.7rem; text-shadow: 0 0 12px var(--accent-glow); }
+/* without the scripted loop (reduced motion, no JS): one wrapped, centred row */
+.mq:not(.is-live) { -webkit-mask-image: none; mask-image: none; }
+.mq:not(.is-live) .mq__track { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 0.6rem; padding-inline: var(--gut); }
+.mq:not(.is-live) .mq__track[aria-hidden] { display: none; }
+
+/* ---------- featured projects ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pins__nav { display: none; list-style: none; margin: 0; padding: 0; }
+.pins__stage { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+.pin {
+  display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden;
+  border: 1px solid var(--border-1); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(108, 123, 255, 0.08), var(--bg-1) 45%);
+}
+.pin__visual { position: relative; min-height: 260px; overflow: hidden; background: var(--bg-2); }
+.pin__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pin__visual--type {
+  display: grid; place-items: center;
+  background:
+    linear-gradient(rgba(108, 123, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 123, 255, 0.16) 1px, transparent 1px),
+    radial-gradient(circle at 30% 20%, rgba(61, 255, 196, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(108, 123, 255, 0.28), transparent 60%),
+    var(--bg-2);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto;
+}
+.pin__ghost {
+  padding: 0 1.5rem; text-align: center; text-wrap: balance;
+  font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 26px rgba(108, 123, 255, 0.45));
+}
+.pin__no { position: absolute; left: 1.1rem; top: 1rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.18em; color: var(--text); opacity: 0.8; }
+.pin__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: clamp(1.4rem, 2.6vw, 2.2rem); }
+.pin__body h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.pin__body p { margin: 0; color: var(--muted); line-height: 1.65; }
+.pin__body .arrow-link { margin-top: auto; padding-top: 0.6rem; }
+
+/* pinned mode (class set by ScrollFx on desktop) */
+.pins.is-pinned { display: grid; grid-template-columns: 0.55fr 1.6fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.pins.is-pinned .pins__nav { display: grid; gap: 0.2rem; }
+.pins__item {
+  display: flex; align-items: baseline; gap: 0.9rem; padding: 0.8rem 0 0.8rem 1rem;
+  border-left: 2px solid var(--border-1); color: var(--faint);
+  font-size: 1.05rem; letter-spacing: -0.01em; transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.pins__item span { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; }
+.pins__item.is-active { color: var(--text); border-left-color: var(--accent); }
+.pins__item.is-active span { color: var(--accent); }
+.pins.is-pinned .pins__stage { position: relative; display: block; height: min(62vh, 500px); overflow: hidden; border-radius: 18px; }
+.pins.is-pinned .pin { position: absolute; inset: 0; background: linear-gradient(160deg, #0d1030, var(--bg-1) 45%); }
+html[data-theme='vaporwave'] .pins.is-pinned .pin { background: linear-gradient(160deg, #2c1257, var(--bg-1) 45%); }
+html[data-theme='vaporwave'] .pin__visual--type {
+  background:
+    linear-gradient(rgba(255, 92, 207, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 92, 207, 0.22) 1px, transparent 1px),
+    radial-gradient(circle at 30% 20%, rgba(255, 179, 71, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(41, 230, 255, 0.24), transparent 60%),
+    var(--bg-2);
+  background-size: 36px 36px, 36px 36px, auto, auto, auto;
+}
+@media (max-width: 720px) {
+  .pin { grid-template-columns: 1fr; }
+  .pin__visual { min-height: 190px; }
+}

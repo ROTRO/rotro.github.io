@@ -3,9 +3,10 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import SplitType from 'split-type';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
 /**
  * GSAP scroll scenes, re-created per route:
@@ -102,21 +103,69 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
         scrollTrigger: { start: 0, end: 'max', scrub: 1.2 },
       });
 
-      /* featured cards stagger in as a batch */
-      const cards = gsap.utils.toArray<HTMLElement>('.feat__card');
-      if (cards.length) {
-        gsap.set(cards, { y: 30, autoAlpha: 0 });
-        ScrollTrigger.batch(cards, {
-          start: 'top 88%',
-          once: true,
-          onEnter: (els) =>
-            gsap.to(els, {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.8,
-              ease: 'power3.out',
-              stagger: 0.09,
-            }),
+      /* mono section labels decode from random characters as they enter */
+      gsap.utils.toArray<HTMLElement>('.sec-num, .lap__kicker').forEach((el) => {
+        const text = el.textContent || '';
+        if (!text.trim()) return;
+        gsap.to(el, {
+          duration: 0.9,
+          ease: 'none',
+          scrambleText: { text, chars: '01<>/_#', speed: 0.5 },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        });
+      });
+
+      /* tech marquee: loops continuously, runs faster while scrolling and
+         follows the scroll direction */
+      const tracks = gsap.utils.toArray<HTMLElement>('.mq__track');
+      if (tracks.length) {
+        document.querySelector('.mq')?.classList.add('is-live');
+        const loop = gsap.to(tracks, { xPercent: -100, duration: 38, ease: 'none', repeat: -1 });
+        const speed = { v: 1 };
+        ScrollTrigger.create({
+          start: 0,
+          end: 'max',
+          onUpdate: (self) => {
+            const dir = self.direction;
+            speed.v = dir * (1 + Math.min(Math.abs(self.getVelocity()) / 400, 5));
+            loop.timeScale(speed.v);
+            gsap.to(speed, { v: dir, duration: 0.8, overwrite: true, onUpdate: () => loop.timeScale(speed.v) });
+          },
+        });
+      }
+
+      /* featured projects: on desktop the block pins and the projects swap
+         one at a time; below 981px it stays a plain stacked list */
+      const pins = document.querySelector<HTMLElement>('.pins');
+      const panels = gsap.utils.toArray<HTMLElement>('.pin');
+      if (pins && panels.length > 1) {
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 981px) and (min-height: 600px)', () => {
+          pins.classList.add('is-pinned');
+          const items = gsap.utils.toArray<HTMLElement>('.pins__item');
+          gsap.set(panels.slice(1), { yPercent: 104 });
+          const tl = gsap.timeline({
+            defaults: { ease: 'none', duration: 1 },
+            scrollTrigger: {
+              trigger: pins,
+              start: 'center center',
+              end: () => `+=${(panels.length - 1) * window.innerHeight * 0.75}`,
+              pin: true,
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const active = Math.round(self.progress * (panels.length - 1));
+                items.forEach((item, i) => item.classList.toggle('is-active', i === active));
+              },
+            },
+          });
+          panels.slice(1).forEach((panel, i) => {
+            tl.to(panels[i], { scale: 0.94, autoAlpha: 0 }, i).to(panel, { yPercent: 0 }, i);
+          });
+          return () => {
+            pins.classList.remove('is-pinned');
+            gsap.set(panels, { clearProps: 'all' });
+          };
         });
       }
 
