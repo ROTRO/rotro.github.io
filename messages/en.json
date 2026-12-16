@@ -242,7 +242,7 @@
     "title1": "Projects and",
     "title2": "case studies.",
     "lead": "Client and team projects come first, followed by products I designed and built on my own. Each one opens as a case study.",
-    "moreLabel": "// Drag or click a project to open its case study",
+    "moreLabel": "// Three ways to browse: reel, grid or list",
     "carousel": {
       "previous": "Previous",
       "next": "Next",
@@ -262,7 +262,13 @@
       "previousProject": "Previous project",
       "nextProject": "Next project"
     },
-    "metaDesc": "Case studies by Bilel Hedhli: AWS platforms, a healthcare SaaS, enterprise apps, a wedding marketplace, e-commerce and fitness apps."
+    "metaDesc": "Case studies by Bilel Hedhli: AWS platforms, a healthcare SaaS, enterprise apps, a wedding marketplace, e-commerce and fitness apps.",
+    "views": {
+      "label": "Project view",
+      "reel": "Reel",
+      "grid": "Grid",
+      "list": "List"
+    }
   },
   "projectCase": {
     "caseStudy": "Case study",
@@ -317,7 +323,10 @@
       "sent": "Message sent. I usually reply within 24 hours.",
       "failed": "The message could not be sent. You can email me directly instead:"
     },
-    "metaDesc": "Contact Bilel Hedhli, full-stack engineer and technical lead in Tunis. Available for freelance projects, technical leadership and AWS work."
+    "metaDesc": "Contact Bilel Hedhli, full-stack engineer and technical lead in Tunis. Available for freelance projects, technical leadership and AWS work.",
+    "copyEmail": "Copy email address",
+    "copied": "Address copied",
+    "copyFailed": "Could not copy. Select the address above."
   },
   "play": {
     "eyebrow": "Easter egg · canvas game",
@@ -518,5 +527,8 @@
       "body": "That page doesn't exist or has moved.",
       "back": "Back home"
     }
+  },
+  "chrome": {
+    "backToTop": "Back to top"
   }
 }

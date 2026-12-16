@@ -242,7 +242,7 @@
     "title1": "Projets et",
     "title2": "études de cas.",
     "lead": "D’abord les projets clients et d’équipe, puis les produits que j’ai conçus et développés seul. Chacun s’ouvre en étude de cas.",
-    "moreLabel": "// Faites glisser ou cliquez sur un projet pour ouvrir son étude de cas",
+    "moreLabel": "// Trois façons de parcourir : défilé, grille ou liste",
     "carousel": {
       "previous": "Précédent",
       "next": "Suivant",
@@ -262,7 +262,13 @@
       "previousProject": "Projet précédent",
       "nextProject": "Projet suivant"
     },
-    "metaDesc": "Études de cas de Bilel Hedhli : plateformes AWS, SaaS santé, applications d’entreprise, marketplace de mariage, e-commerce et fitness."
+    "metaDesc": "Études de cas de Bilel Hedhli : plateformes AWS, SaaS santé, applications d’entreprise, marketplace de mariage, e-commerce et fitness.",
+    "views": {
+      "label": "Affichage des projets",
+      "reel": "Défilé",
+      "grid": "Grille",
+      "list": "Liste"
+    }
   },
   "projectCase": {
     "caseStudy": "Étude de cas",
@@ -317,7 +323,10 @@
       "sent": "Message envoyé. Je réponds généralement sous 24 heures.",
       "failed": "Le message n’a pas pu être envoyé. Vous pouvez m’écrire directement :"
     },
-    "metaDesc": "Contacter Bilel Hedhli, ingénieur full-stack et lead technique à Tunis. Disponible pour des missions freelance, du lead technique et des projets AWS."
+    "metaDesc": "Contacter Bilel Hedhli, ingénieur full-stack et lead technique à Tunis. Disponible pour des missions freelance, du lead technique et des projets AWS.",
+    "copyEmail": "Copier l’adresse e-mail",
+    "copied": "Adresse copiée",
+    "copyFailed": "Copie impossible. Sélectionnez l’adresse ci-dessus."
   },
   "play": {
     "eyebrow": "Easter egg · jeu en canvas",
@@ -518,5 +527,8 @@
       "body": "Cette page n’existe pas ou a été déplacée.",
       "back": "Retour à l’accueil"
     }
+  },
+  "chrome": {
+    "backToTop": "Retour en haut"
   }
 }

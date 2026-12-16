@@ -2,6 +2,7 @@ import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { NAV, SOCIALS, SITE } from '@/lib/site';
 import GameBadge from './GameBadge';
+import LocalTime from './LocalTime';
 
 interface FooterProps {
   /** Big closing headline; supports a manual line break via \n. */
@@ -78,6 +79,7 @@ export default function Footer({ headline, variant = 'primary' }: FooterProps) {
           <span>© {new Date().getFullYear()} {SITE.personName}</span>
           <span>
             {SITE.location} · {SITE.timezone}
+            <LocalTime />
           </span>
           <GameBadge />
           <span>{t('tagline')}</span>

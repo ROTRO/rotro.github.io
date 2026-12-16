@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
+import CopyEmail from '@/components/CopyEmail';
 import { pageAlternates } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
@@ -58,6 +59,7 @@ export default async function ContactPage({ params }: Props) {
                   <span className="lbl"><span className="k">{t('labels.email')}</span><span className="v">{SITE.email}</span></span>
                   <span className="arrow" aria-hidden="true">→</span>
                 </a>
+                <CopyEmail />
                 <a className="row" href={SITE.phoneHref}>
                   <span className="ic" aria-hidden="true">
                     <svg {...ICON}>

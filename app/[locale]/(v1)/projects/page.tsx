@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Footer from '@/components/Footer';
-import Carousel from '@/components/Carousel';
+import ProjectViews from '@/components/ProjectViews';
 import JsonLd from '@/components/JsonLd';
 import { localizeProjects, projects } from '@/lib/projects';
 import { projectsSchema } from '@/lib/structuredData';
@@ -47,7 +47,7 @@ export default async function ProjectsPage({ params }: Props) {
             <p className="more-label" data-reveal>{t('moreLabel')}</p>
           </div>
           <div data-reveal>
-            <Carousel items={items} />
+            <ProjectViews items={items} />
           </div>
         </section>
       </main>

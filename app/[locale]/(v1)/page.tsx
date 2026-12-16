@@ -11,6 +11,7 @@ import { pageAlternates } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { PLATFORM_METRICS } from '@/lib/metrics';
 import VaporScene from '@/components/VaporScene';
+import LocalTime from '@/components/LocalTime';
 
 interface Props {
   params: { locale: string };
@@ -109,12 +110,38 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={[websiteSchema(), personSchema()]} />
 
       <main>
+        {/* Wireframe globe that drifts across the page behind the sections (desktop; driven by ScrollFx). */}
+        <div className="orb" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none" focusable="false">
+            <defs>
+              <linearGradient id="orb-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#6c7bff" />
+                <stop offset="1" stopColor="#3dffc4" />
+              </linearGradient>
+            </defs>
+            <g className="orb__rings" stroke="url(#orb-g)">
+              <circle cx="200" cy="200" r="196" strokeDasharray="2 9" strokeOpacity="0.7" />
+              <circle cx="200" cy="200" r="160" strokeDasharray="1 7" strokeOpacity="0.5" />
+              <circle cx="396" cy="200" r="4" fill="#3dffc4" stroke="none" />
+            </g>
+            <g className="orb__globe" stroke="url(#orb-g)" strokeWidth="1">
+              <circle cx="200" cy="200" r="110" />
+              <ellipse cx="200" cy="200" rx="78" ry="110" />
+              <ellipse cx="200" cy="200" rx="40" ry="110" />
+              <path d="M200 90V310" />
+              <ellipse cx="200" cy="200" rx="110" ry="40" />
+              <ellipse cx="200" cy="200" rx="110" ry="78" />
+              <path d="M90 200H310" />
+            </g>
+          </svg>
+        </div>
         <section className="cine" data-screen-label="Home — Hero">
           <div className="cine__bg" aria-hidden="true">
             <span className="cine__planet" />
             <VaporScene />
           </div>
           <HeroFx />
+          <div className="cine__meteors" aria-hidden="true"><span /><span /><span /></div>
           <div className="cine__shade" />
           <div className="cine__scan" aria-hidden="true" />
 
@@ -144,6 +171,7 @@ export default async function HomePage({ params }: Props) {
                       <circle cx="12" cy="10" r="3" />
                     </svg>
                     {t('hero.chipLocation')}
+                    <LocalTime />
                   </span>
                 </div>
 

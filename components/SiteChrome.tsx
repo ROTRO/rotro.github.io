@@ -13,6 +13,10 @@ import Preloader from './Preloader';
 import CommandPalette from './CommandPalette';
 import KonamiCode from './KonamiCode';
 import VaporwaveMode from './VaporwaveMode';
+import PageWipe from './PageWipe';
+import Spotlight from './Spotlight';
+import BackToTop from './BackToTop';
+import MobileCta from './MobileCta';
 import { usePageEffects } from './usePageEffects';
 
 /**
@@ -46,6 +50,10 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <CommandPalette />
       <KonamiCode />
       <VaporwaveMode />
+      <PageWipe pathname={pathname} />
+      <Spotlight />
+      <BackToTop />
+      <MobileCta />
       <SmoothScroll pathname={pathname} />
       <ScrollFx pathname={pathname} />
     </>

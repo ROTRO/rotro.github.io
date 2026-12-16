@@ -49,6 +49,7 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
       }
     }
 
+    const headingSplits: SplitType[] = [];
     const ctx = gsap.context(() => {
       /* hero parallax (home only — guarded by element presence) */
       if (document.querySelector('.cine')) {
@@ -64,6 +65,34 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
           scrollTrigger: { trigger: '.cine', start: '20% top', end: 'bottom top', scrub: true },
         });
       }
+
+      /* hero headline lines pull apart sideways as the hero scrolls away,
+         and a wireframe globe drifts across the rest of the page (desktop) */
+      const wide = gsap.matchMedia();
+      wide.add('(min-width: 981px)', () => {
+        if (document.querySelector('.cine__title')) {
+          const st = { trigger: '.cine', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
+          gsap.to('.cine__title > .word', { x: () => -window.innerWidth * 0.1, ease: 'none', scrollTrigger: st });
+          gsap.to('.cine__title .grad', { x: () => window.innerWidth * 0.22, ease: 'none', scrollTrigger: st });
+        }
+        const orb = document.querySelector<HTMLElement>('.orb');
+        if (orb) {
+          const vw = (n: number) => () => window.innerWidth * n;
+          const vh = (n: number) => () => window.innerHeight * n;
+          gsap.set(orb, { x: vw(0.72), y: vh(0.3), scale: 0.6, autoAlpha: 0 });
+          gsap
+            .timeline({
+              defaults: { ease: 'sine.inOut', duration: 1 },
+              scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.2, invalidateOnRefresh: true },
+            })
+            .to(orb, { autoAlpha: 0, duration: 0.6 })
+            .to(orb, { autoAlpha: 0.55, x: vw(0.66), y: vh(0.12), scale: 1, rotation: 40 })
+            .to(orb, { x: vw(-0.06), y: vh(0.42), scale: 1.5, rotation: 110 })
+            .to(orb, { x: vw(0.6), y: vh(0.5), scale: 0.9, rotation: 190 })
+            .to(orb, { x: vw(0.02), y: vh(0.1), scale: 1.25, rotation: 260 })
+            .to(orb, { x: vw(0.7), y: vh(0.45), scale: 1.7, rotation: 330, autoAlpha: 0.35 });
+        }
+      });
 
       /* "how I work" banner: the pipeline line fills as the section scrolls through */
       if (document.querySelector('.flow')) {
@@ -102,6 +131,31 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
         ease: 'none',
         scrollTrigger: { start: 0, end: 'max', scrub: 1.2 },
       });
+
+      /* section headings rise line by line from behind a mask */
+      gsap.utils.toArray<HTMLElement>('.h-sec, .lap__title').forEach((el) => {
+        const lines = new SplitType(el, { types: 'lines,words' });
+        headingSplits.push(lines);
+        if (!lines.words?.length) return;
+        gsap.from(lines.words, {
+          yPercent: 115,
+          duration: 0.9,
+          ease: 'power4.out',
+          stagger: 0.035,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          // hand the heading back to normal text flow so it re-wraps on resize
+          onComplete: () => lines.revert(),
+        });
+      });
+
+      /* experience timeline: the rail fills as the roles scroll past */
+      if (document.querySelector('.tl')) {
+        gsap.fromTo('.tl', { '--tl': 0 }, {
+          '--tl': 1,
+          ease: 'none',
+          scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 65%', scrub: true },
+        });
+      }
 
       /* mono section labels decode from random characters as they enter */
       gsap.utils.toArray<HTMLElement>('.sec-num, .lap__kicker').forEach((el) => {
@@ -195,6 +249,7 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
       if (onPreloaderDone) window.removeEventListener('preloader:done', onPreloaderDone);
       split?.revert();
       ctx.revert();
+      headingSplits.forEach((h) => h.revert());
     };
   }, [pathname]);
 
