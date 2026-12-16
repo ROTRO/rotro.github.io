@@ -51,9 +51,8 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
     const ctx = gsap.context(() => {
       /* hero parallax (home only — guarded by element presence) */
       if (document.querySelector('.cine')) {
-        gsap.to('.cine__video', {
-          yPercent: 16,
-          scale: 1.06,
+        gsap.to('.cine__bg, .cine__fx', {
+          yPercent: 12,
           ease: 'none',
           scrollTrigger: { trigger: '.cine', start: 'top top', end: 'bottom top', scrub: true },
         });
@@ -62,6 +61,18 @@ export default function ScrollFx({ pathname }: { pathname: string }) {
           autoAlpha: 0.1,
           ease: 'none',
           scrollTrigger: { trigger: '.cine', start: '20% top', end: 'bottom top', scrub: true },
+        });
+      }
+
+      /* "how I work" banner: the pipeline line fills as the section scrolls through */
+      if (document.querySelector('.flow')) {
+        gsap.fromTo('.flow__fill', { scaleX: 0 }, {
+          scaleX: 1, ease: 'none',
+          scrollTrigger: { trigger: '.flow', start: 'top 85%', end: 'top 35%', scrub: true },
+        });
+        gsap.fromTo('.lap__grid', { backgroundPositionY: '0px' }, {
+          backgroundPositionY: '120px', ease: 'none',
+          scrollTrigger: { trigger: '.lap', start: 'top bottom', end: 'bottom top', scrub: true },
         });
       }
 

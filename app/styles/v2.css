@@ -334,7 +334,7 @@ ul { padding: 0; list-style: none; }
 .ctas { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- statement ---------- */
-.statement p { grid-column: 1 / 11; }
+.statement p { grid-column: 1 / 9; }
 .statement .ctas { grid-column: 1 / 6; margin-top: clamp(32px, 5vh, 56px); }
 [data-words] .w { display: inline-block; }
 
@@ -733,3 +733,120 @@ ul { padding: 0; list-style: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-rv] { opacity: 0; transform: translateY(32px); }
 }
+
+/* ---------- preloader ---------- */
+.pre {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: #0d0e14;
+  color: #f0f1fa;
+}
+.pre__bar {
+  width: 130px;
+  height: 24px;
+  background: rgba(240, 241, 250, 0.2);
+  overflow: hidden;
+}
+.pre__bar span { display: block; height: 100%; background: #f0f1fa; transform-origin: left; transform: scaleX(0); }
+.pre__count {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(16px, 4vh, 40px);
+  font-size: clamp(5rem, 14vw, 13rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- hero headline word mask ---------- */
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.mask__in { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .mask__in { transform: translateY(112%); }
+  html[data-ready] .mask__in {
+    transform: none;
+    transition: transform 1.1s var(--ease);
+    transition-delay: calc(var(--i) * 70ms + 120ms);
+  }
+}
+
+/* ---------- 3D scene layers ---------- */
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.block { position: relative; }
+.block > :not(.scene) { position: relative; }
+.pill { transition: transform 0.35s var(--ease), translate 0.45s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease); }
+
+.foot { position: relative; overflow: hidden; }
+.foot > :not(.foot__pit) { position: relative; z-index: 1; }
+.foot__pit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38%;
+  height: clamp(180px, 21vw, 320px);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .foot__pit { width: 100%; height: 200px; top: 40px; opacity: 0.9; }
+}
+
+/* ---------- per-page 3D object ---------- */
+.intro, .statement { position: relative; }
+.obj3d {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease);
+}
+.intro > :not(.obj3d), .statement > :not(.obj3d) { position: relative; }
+.intro .obj3d { top: calc(var(--hdr) * 0.6); }
+.statement .obj3d { width: 38%; }
+@media (max-width: 767px) {
+  .obj3d { width: 62%; opacity: 0.45 !important; }
+  .intro .obj3d { bottom: auto; height: 46%; }
+}
+
+/* ---------- cosmos: pinned universe section (dark colour block) ---------- */
+.cosmos { position: relative; height: 320vh; background: #05060f; color: #f0f1fa; }
+.cosmos__stick { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.cosmos__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 8% at 50% 52%, rgba(120, 140, 255, 0.55), transparent 70%),
+    radial-gradient(circle at 50% 50%, #0b1030 0%, #05060f 65%);
+}
+.cosmos__canvas { position: absolute; inset: 0; transition: opacity 1.4s var(--ease); }
+.cosmos__text { position: absolute; inset: auto 0 clamp(40px, 9vh, 96px) 0; }
+.cosmos__cap {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 0;
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(5, 6, 15, 0.8);
+  opacity: calc(clamp(0, (var(--p) - var(--a)) * 10, 1) * clamp(0, (var(--b) - var(--p)) * 10, 1));
+  transform: translateY(calc((1 - clamp(0, (var(--p) - var(--a)) * 10, 1)) * 40px));
+}
+.cosmos__cap--1 { --a: 0.0; --b: 0.3; max-width: 14ch; }
+.cosmos__cap--2 { --a: 0.34; --b: 0.66; max-width: 20ch; }
+.cosmos__cap--3 { --a: 0.7; --b: 2; max-width: 16ch; }
+
+/* reduced motion: one static screen, every caption visible */
+.cosmos--static { height: auto; }
+.cosmos--static .cosmos__stick { position: relative; height: auto; min-height: 100dvh; display: grid; align-items: end; }
+.cosmos--static .cosmos__text { position: relative; inset: auto; display: grid; gap: 16px; padding-block: 12vh 8vh; }
+.cosmos--static .cosmos__cap { position: static; opacity: 1; transform: none; max-width: 22ch; font-size: clamp(1.8rem, 4vw, 3.4rem); }
+@media (max-width: 767px) { .cosmos { height: 280vh; } }

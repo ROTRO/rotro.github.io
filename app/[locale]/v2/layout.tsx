@@ -17,7 +17,7 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = V2_ACTIVE ? {} : { robots: { index: false, follow: false } };
 
 // Reveal targets start hidden via CSS; without JS they must stay visible.
-const noJs = '[data-rv]{opacity:1!important;transform:none!important}';
+const noJs = '[data-rv]{opacity:1!important;transform:none!important}.pre{display:none!important}.mask__in{transform:none!important}';
 
 export default function V2Layout({ children, params }: { children: React.ReactNode; params: { locale: string } }) {
   setRequestLocale(params.locale);

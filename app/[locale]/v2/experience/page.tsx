@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Trophy } from '@phosphor-icons/react/dist/ssr';
 import Footer from '@/components/v2/Footer';
+import PageObjectGate from '@/components/v2/PageObjectGate';
 import { localizeRoles, roles } from '@/lib/experience';
 import { clean, cleanRange, localePath } from '@/lib/v2';
 
@@ -27,6 +28,7 @@ export default async function ExperienceV2({ params }: Props) {
     <>
       <main>
         <section className="intro wrap grid">
+          <PageObjectGate kind="rings" />
           <h1 className="t-display">{t('experience.title')}</h1>
           <p className="t-lead">{t('experience.sub')}</p>
         </section>

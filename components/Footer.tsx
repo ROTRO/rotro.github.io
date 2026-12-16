@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { NAV, SOCIALS, SITE } from '@/lib/site';
 import GameBadge from './GameBadge';
@@ -11,18 +11,17 @@ interface FooterProps {
 }
 
 /** Shared site footer. Home/most pages use the primary CTA; Contact uses email. */
-export default function Footer({
-  headline = "Let's build\nsomething solid.",
-  variant = 'primary',
-}: FooterProps) {
+export default function Footer({ headline, variant = 'primary' }: FooterProps) {
   const tNav = useTranslations('nav');
+  const t = useTranslations('footer');
+  const text = headline ?? `${t('defaultHeadline1')}\n${t('defaultHeadline2')}`;
   return (
     <footer className="foot">
       <div className="wrap">
         <div className="foot__grid">
           <div>
             <p className="foot__big">
-              {headline.split('\n').map((line, i, arr) => (
+              {text.split('\n').map((line, i, arr) => (
                 <span key={i}>
                   {line}
                   {i < arr.length - 1 && <br />}
@@ -36,7 +35,7 @@ export default function Footer({
                 data-magnetic="0.3"
                 style={{ marginTop: '1.4rem' }}
               >
-                Start a conversation <span className="arrow">→</span>
+                {t('startConversation')} <span className="arrow">→</span>
               </Link>
             ) : (
               <a
@@ -51,7 +50,7 @@ export default function Footer({
           </div>
 
           <div className="foot__col">
-            <h4>Navigate</h4>
+            <h4>{t('navigate')}</h4>
             {NAV.filter((n) => n.to !== '/').map((n) => (
               <Link key={n.to} href={n.to}>
                 {tNav(n.key)}
@@ -60,7 +59,7 @@ export default function Footer({
           </div>
 
           <div className="foot__col">
-            <h4>Elsewhere</h4>
+            <h4>{t('elsewhere')}</h4>
             {SOCIALS.map((s) =>
               s.external ? (
                 <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
@@ -68,7 +67,7 @@ export default function Footer({
                 </a>
               ) : (
                 <a key={s.label} href={s.href}>
-                  {s.label}
+                  {s.label === 'Email' ? t('email') : s.label}
                 </a>
               )
             )}
@@ -81,7 +80,7 @@ export default function Footer({
             {SITE.location} · {SITE.timezone}
           </span>
           <GameBadge />
-          <span>Full-Stack · Cloud · Leadership</span>
+          <span>{t('tagline')}</span>
         </div>
       </div>
     </footer>

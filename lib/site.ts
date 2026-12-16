@@ -6,13 +6,16 @@ export const SITE_URL = 'https://novavespera.pro';
 export const SITE = {
   brandName: 'Nova Vespera',
   personName: 'Bilel Hedhli',
-  role: 'Full-Stack Engineer & Technical Lead',
+  role: 'Technical Lead & Full-Stack Engineer',
   email: 'bilelhedhli@gmail.com',
   phone: '+216 51 531 353',
   phoneHref: 'tel:+21651531353',
   location: 'Tunis, Tunisia',
   timezone: 'UTC+1',
   available: true,
+  linkedin: 'https://linkedin.com/in/bilel-hedhli',
+  github: 'https://github.com/rotro',
+  cv: '/assets/Bilel-Hedhli-CV.pdf',
 } as const;
 
 export const NAV: NavLink[] = [
@@ -26,7 +29,6 @@ export const NAV: NavLink[] = [
 
 export const SOCIALS: SocialLink[] = [
   { label: 'Email', href: `mailto:${SITE.email}` },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/bilel-hedhli', external: true },
-  { label: 'novavespera.pro', href: 'https://novavespera.pro/', external: true },
-  { label: 'GitHub', href: 'https://github.com/rotro', external: true },
+  { label: 'LinkedIn', href: SITE.linkedin, external: true },
+  { label: 'GitHub', href: SITE.github, external: true },
 ];

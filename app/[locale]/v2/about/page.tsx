@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Trophy } from '@phosphor-icons/react/dist/ssr';
 import JsonLd from '@/components/JsonLd';
 import Footer from '@/components/v2/Footer';
+import PageObjectGate from '@/components/v2/PageObjectGate';
 import { personSchema } from '@/lib/structuredData';
 import { localePath } from '@/lib/v2';
 
@@ -39,6 +40,7 @@ export default async function AboutV2({ params }: Props) {
 
       <main>
         <section className="intro wrap grid about-top">
+          <PageObjectGate kind="knot" />
           <h1 className="t-display">{t('about.title')}</h1>
           <figure data-parallax>
             <Image src="/assets/headshot.webp" alt={t('about.photoAlt')} width={460} height={460} priority sizes="(max-width: 767px) 280px, 22vw" />

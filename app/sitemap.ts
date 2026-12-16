@@ -1,8 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 import { projects } from '@/lib/projects';
+import { routing } from '@/i18n/routing';
+import { localizedPath } from '@/lib/seo';
 
 export const dynamic = 'force-static';
+
+const abs = (locale: string, path: string) => {
+  const p = localizedPath(locale, path);
+  return `${SITE_URL}${p === '/' ? '' : p}`;
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -19,10 +26,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact', priority: 0.6, freq: 'yearly' as const },
     { path: '/play', priority: 0.5, freq: 'yearly' as const },
   ];
-  return routes.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
-    lastModified: now,
-    changeFrequency: r.freq,
-    priority: r.priority,
-  }));
+
+  // One entry per locale, each listing every language version (hreflang).
+  return routes.flatMap((r) =>
+    routing.locales.map((locale) => ({
+      url: abs(locale, r.path),
+      lastModified: now,
+      changeFrequency: r.freq,
+      priority: locale === routing.defaultLocale ? r.priority : Math.round(r.priority * 90) / 100,
+      alternates: {
+        languages: Object.fromEntries(routing.locales.map((l) => [l, abs(l, r.path)])),
+      },
+    }))
+  );
 }

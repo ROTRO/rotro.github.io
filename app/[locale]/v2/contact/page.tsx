@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowUpRight, FilePdf, GithubLogo, LinkedinLogo, Phone } from '@phosphor-icons/react/dist/ssr';
 import CopyEmail from '@/components/v2/CopyEmail';
 import Footer from '@/components/v2/Footer';
+import PageObjectGate from '@/components/v2/PageObjectGate';
 import MailForm from '@/components/v2/MailForm';
 import { SITE } from '@/lib/site';
 import { localePath } from '@/lib/v2';
@@ -35,6 +36,7 @@ export default async function ContactV2({ params }: Props) {
     <>
       <main>
         <section className="intro wrap grid">
+          <PageObjectGate kind="orb" />
           <h1 className="t-display">{t('contact.title')}</h1>
           <p className="t-lead">{t('contact.sub')}</p>
         </section>

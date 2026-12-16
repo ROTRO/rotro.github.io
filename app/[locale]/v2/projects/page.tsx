@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import JsonLd from '@/components/JsonLd';
 import Footer from '@/components/v2/Footer';
+import PageObjectGate from '@/components/v2/PageObjectGate';
 import WorkCard from '@/components/v2/WorkCard';
 import { localizeProjects, projects } from '@/lib/projects';
 import { projectsSchema } from '@/lib/structuredData';
@@ -34,6 +35,7 @@ export default async function ProjectsV2({ params }: Props) {
 
       <main>
         <section className="intro wrap grid">
+          <PageObjectGate kind="cubes" />
           <h1 className="t-display">{t('projects.title')}</h1>
           <p className="t-lead">{t('projects.sub')}</p>
         </section>

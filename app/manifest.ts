@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Full-stack engineer & technical lead building secure, scalable systems on AWS.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0e14',
-    theme_color: '#0a0e14',
+    background_color: '#05060f',
+    theme_color: '#05060f',
     icons: [
       { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
     ],

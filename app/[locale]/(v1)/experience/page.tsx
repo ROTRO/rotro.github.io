@@ -1,42 +1,51 @@
 import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Footer from '@/components/Footer';
-import { roles } from '@/lib/experience';
+import { localizeRoles, roles } from '@/lib/experience';
+import { pageAlternates } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Experience',
-  description:
-    'Five years of full-stack engineering and technical leadership across cloud, healthcare and enterprise products.',
-  alternates: { canonical: '/experience' },
-};
+interface Props {
+  params: { locale: string };
+}
 
-export default function ExperiencePage() {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale });
+  return {
+    title: t('nav.experience'),
+    description: t('experience.metaDesc'),
+    alternates: pageAlternates(params.locale, '/experience'),
+  };
+}
+
+export default async function ExperiencePage({ params }: Props) {
+  setRequestLocale(params.locale);
+  const t = await getTranslations('experience');
+  const items = localizeRoles(roles, params.locale);
+
   return (
     <>
       <main>
         <section className="page-intro" data-screen-label="Experience — Intro">
           <div className="wrap">
-            <span className="eyebrow" data-reveal>Experience · 2020 → now</span>
+            <span className="eyebrow" data-reveal>{t('eyebrow')}</span>
             <h1 className="display" data-reveal data-reveal-delay="1">
-              Five years,<br />five teams.
+              {t('title1')}<br />{t('title2')}
             </h1>
-            <p className="lead" data-reveal data-reveal-delay="2">
-              From hands-on full-stack delivery to leading engineers and owning cloud architecture —
-              a track record of shipping reliable systems and measurable impact.
-            </p>
+            <p className="lead" data-reveal data-reveal-delay="2">{t('lead')}</p>
           </div>
         </section>
 
         <section className="section" style={{ paddingTop: '1.5rem' }} data-screen-label="Experience — Timeline">
           <div className="wrap">
             <div className="tl">
-              {roles.map((r) => (
+              {items.map((r) => (
                 <article className="tl-item" data-reveal key={r.company + r.period}>
                   <div className="tl-period">
                     {r.period}
                     {r.current && (
                       <>
                         <br />
-                        <span className="tl-now">Current</span>
+                        <span className="tl-now">{t('current')}</span>
                       </>
                     )}
                     {r.location && (
@@ -48,13 +57,13 @@ export default function ExperiencePage() {
                   </div>
                   <div>
                     <div className="tl-co">
-                      <h3>{r.title}</h3>
+                      <h2>{r.title}</h2>
                       <span className="at">@ <b>{r.company}</b></span>
                     </div>
                     <ul className="tl-list">
-                      {r.bullets.map((b) => (
-                        <li className={b.win ? 'win' : undefined} key={b.text}>
-                          {b.text}
+                      {r.bullets.map((bullet) => (
+                        <li className={bullet.win ? 'win' : undefined} key={bullet.text}>
+                          {bullet.text}
                         </li>
                       ))}
                     </ul>

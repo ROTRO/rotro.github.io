@@ -2,10 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import type { Project } from '@/lib/types';
 import CaseModal from './CaseModal';
 
 const pad = (n: number) => (n < 10 ? '0' : '') + n;
+
+/**
+ * Backdrop word for slides without a screenshot. The slide already prints the
+ * project name, so the backdrop shows the client/company instead when the
+ * tagline carries one, and falls back to the name.
+ */
+const ghostLabel = (p: Project) => {
+  const lead = p.tagline.split(' · ')[0];
+  return lead.length < p.name.length ? lead : p.name;
+};
 
 interface CarouselProps {
   items: Project[];
@@ -13,6 +24,7 @@ interface CarouselProps {
 
 /** Horizontal, snap-scrolling project carousel; click a slide to open its case study. */
 export default function Carousel({ items }: CarouselProps) {
+  const t = useTranslations('projects.carousel');
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -132,7 +144,7 @@ export default function Carousel({ items }: CarouselProps) {
       <div className="car">
         <button
           className="car__nav car__prev"
-          aria-label="Previous"
+          aria-label={t('previous')}
           onClick={() => scrollToIndex(active - 1)}
         >
           ‹
@@ -146,7 +158,7 @@ export default function Carousel({ items }: CarouselProps) {
                 slideRefs.current[i] = el;
               }}
               className={`slide${p.cover ? '' : ' slide--typo'}${i === active ? ' is-active' : ''}`}
-              aria-label={`Open ${p.name}`}
+              aria-label={t('open', { name: p.name })}
               onClick={() => handleSlideClick(i)}
             >
               {p.cover ? (
@@ -154,11 +166,12 @@ export default function Carousel({ items }: CarouselProps) {
                   className="slide__img"
                   src={p.cover}
                   alt=""
-                  loading="lazy"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
                   style={{ objectPosition: p.coverPos || 'center' }}
                 />
               ) : (
-                <span className="slide__typo">{p.name}</span>
+                <span className="slide__typo" aria-hidden="true">{ghostLabel(p)}</span>
               )}
               <span className="slide__grad" />
               <span className="slide__body">
@@ -172,7 +185,7 @@ export default function Carousel({ items }: CarouselProps) {
                   <span className="slide__name">{p.name}</span>
                   <span className="slide__tag">{p.tagline}</span>
                   <span className="slide__cta">
-                    View case <em>→</em>
+                    {t('viewCase')} <em>→</em>
                   </span>
                 </span>
               </span>
@@ -182,7 +195,7 @@ export default function Carousel({ items }: CarouselProps) {
 
         <button
           className="car__nav car__next"
-          aria-label="Next"
+          aria-label={t('next')}
           onClick={() => scrollToIndex(active + 1)}
         >
           ›
@@ -203,7 +216,7 @@ export default function Carousel({ items }: CarouselProps) {
             />
           ))}
         </div>
-        <span className="car__hint">drag · click to open</span>
+        <span className="car__hint">{t('dragHint')}</span>
       </div>
 
       <AnimatePresence>

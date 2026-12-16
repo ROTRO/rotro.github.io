@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { motion } from 'motion/react';
 import type { Project } from '@/lib/types';
 
@@ -24,6 +25,8 @@ export default function CaseModal({
   onRequestClose,
   onNavigate,
 }: CaseModalProps) {
+  const t = useTranslations('projects.caseModal');
+  const tCase = useTranslations('projectCase');
   const scrollRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const total = items.length;
@@ -99,7 +102,7 @@ export default function CaseModal({
         aria-modal="true"
         aria-label={p.name}
       >
-        <button className="case__close" aria-label="Close" onClick={close}>
+        <button className="case__close" aria-label={t('close')} onClick={close}>
           ✕
         </button>
 
@@ -114,7 +117,7 @@ export default function CaseModal({
               <span className="case__badge">{p.kind}</span>
               <span className="case__badge">{p.year}</span>
               <span className={`case__badge${p.live ? ' live' : ''}`}>
-                {p.live ? '● Live' : 'Private'}
+                {p.live ? `● ${tCase('live')}` : tCase('private')}
               </span>
             </div>
           </div>
@@ -123,14 +126,14 @@ export default function CaseModal({
             <div className="case__info">
               <p className="case__desc">{p.desc}</p>
 
-              <h4 className="case__h">Highlights</h4>
+              <h3 className="case__h">{t('highlights')}</h3>
               <ul className="case__feats">
                 {p.feats.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
 
-              <h4 className="case__h">Stack</h4>
+              <h3 className="case__h">{t('stack')}</h3>
               <div className="case__chips chips">
                 {p.stack.map((s) => (
                   <span className="chip" key={s}>
@@ -147,13 +150,13 @@ export default function CaseModal({
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Visit live site <span className="arrow">↗</span>
+                    {t('visitLive')} <span className="arrow">↗</span>
                   </a>
                 ) : (
-                  <span className="case__priv">Source private</span>
+                  <span className="case__priv">{t('sourcePrivate')}</span>
                 )}
                 <Link className="arrow-link" href={`/projects/${p.id}`}>
-                  Full case page <span className="arrow">→</span>
+                  {t('fullCasePage')} <span className="arrow">→</span>
                 </Link>
               </div>
             </div>
@@ -161,7 +164,7 @@ export default function CaseModal({
             <div className={`case__gallery${p.gallery.length ? '' : ' is-empty'}`}>
               {p.gallery.map((g) => (
                 <figure className={`shot shot--${p.shape || 'web'}`} key={g.src}>
-                  <img src={g.src} alt={g.cap} loading="lazy" />
+                  <img src={g.src} alt={`${p.name} — ${g.cap}`} loading="lazy" />
                   <figcaption>{g.cap}</figcaption>
                 </figure>
               ))}
@@ -172,20 +175,20 @@ export default function CaseModal({
         <div className="case__foot">
           <button
             className="case__pv"
-            aria-label="Previous project"
+            aria-label={t('previousProject')}
             onClick={() => onNavigate((index - 1 + total) % total)}
           >
-            ‹ Prev
+            ‹ {t('prev')}
           </button>
           <span className="case__pos">
             {pad(index + 1)} / {pad(total)}
           </span>
           <button
             className="case__nx"
-            aria-label="Next project"
+            aria-label={t('nextProject')}
             onClick={() => onNavigate((index + 1) % total)}
           >
-            Next ›
+            {t('next')} ›
           </button>
         </div>
       </motion.div>

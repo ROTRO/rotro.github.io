@@ -135,7 +135,8 @@ If the domain changes, update `SITE_URL` in `lib/site.ts` — everything else
 
 - [ ] Replace `public/og-image.png` with a final 1200×630 share card.
 - [ ] Drop a real headshot into the About page (the placeholder slot).
-- [ ] Wire `components/ContactForm.tsx` to a real endpoint (Formspree, Resend, or
-      a Next route handler at `app/api/contact/route.ts`). It currently shows a
-      success state without sending.
+- [ ] `components/ContactForm.tsx` opens the visitor's mail app (mailto) instead of
+      faking a send. Wire it to a real endpoint (Formspree, Resend, or a Next route
+      handler at `app/api/contact/route.ts`) if you want server-side delivery.
+- [ ] See `TODO-MANUAL-STEPS.md` for everything else left after the December 2026 overhaul.
 ```

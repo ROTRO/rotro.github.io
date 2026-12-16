@@ -1,15 +1,15 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { NAV, SITE } from '@/lib/site';
-import { projects } from '@/lib/projects';
+import { localizeProjects, projects } from '@/lib/projects';
 
 interface Cmd {
   id: string;
-  group: 'Pages' | 'Projects' | 'Actions';
+  group: string;
   label: string;
   hint?: string;
   run: (router: ReturnType<typeof useRouter>) => void | Promise<void>;
@@ -43,6 +43,8 @@ function fuzzy(query: string, target: string): number {
 export default function CommandPalette() {
   const router = useRouter();
   const tNav = useTranslations('nav');
+  const t = useTranslations('cmdk');
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -54,31 +56,31 @@ export default function CommandPalette() {
     () => [
       ...NAV.map<Cmd>((n) => ({
         id: `page-${n.to}`,
-        group: 'Pages',
+        group: t('groupPages'),
         label: tNav(n.key),
         hint: n.to,
         run: (r) => r.push(n.to),
       })),
-      ...projects.map<Cmd>((p) => ({
+      ...localizeProjects(projects, locale).map<Cmd>((p) => ({
         id: `proj-${p.id}`,
-        group: 'Projects',
+        group: t('groupProjects'),
         label: p.name,
         hint: p.tagline,
         run: (r) => r.push(`/projects/${p.id}`),
       })),
       {
         id: 'act-sound',
-        group: 'Actions',
-        label: 'Toggle ambient sound',
-        hint: 'on / off',
+        group: t('groupActions'),
+        label: t('actionSound'),
+        hint: t('actionSoundHint'),
         run: () => {
           window.dispatchEvent(new CustomEvent('nv:sound-toggle'));
         },
       },
       {
         id: 'act-email',
-        group: 'Actions',
-        label: 'Copy email address',
+        group: t('groupActions'),
+        label: t('actionEmail'),
         hint: SITE.email,
         run: async () => {
           await navigator.clipboard.writeText(SITE.email);
@@ -88,22 +90,22 @@ export default function CommandPalette() {
       },
       {
         id: 'act-cv',
-        group: 'Actions',
-        label: 'Download CV',
-        hint: 'PDF',
+        group: t('groupActions'),
+        label: t('actionCv'),
+        hint: t('actionCvHint'),
         run: () => {
-          window.open('/assets/Bilel-Hedhli-CV.pdf', '_blank', 'noreferrer');
+          window.open(SITE.cv, '_blank', 'noreferrer');
         },
       },
       {
         id: 'act-play',
-        group: 'Actions',
-        label: 'Play Deploy Run',
-        hint: 'the game',
+        group: t('groupActions'),
+        label: t('actionPlay'),
+        hint: t('actionPlayHint'),
         run: (r) => r.push('/play'),
       },
     ],
-    [tNav]
+    [tNav, t, locale]
   );
 
   const results = useMemo(() => {
@@ -185,7 +187,7 @@ export default function CommandPalette() {
           className="cmdk"
           role="dialog"
           aria-modal="true"
-          aria-label="Command palette"
+          aria-label={t('ariaLabel')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -208,17 +210,17 @@ export default function CommandPalette() {
                 aria-expanded="true"
                 aria-controls="cmdk-list"
                 aria-activedescendant={results[active]?.id}
-                placeholder="Jump to a page, project, action…"
+                placeholder={t('placeholder')}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKey}
                 spellCheck={false}
                 autoComplete="off"
               />
-              <kbd className="cmdk__esc">esc</kbd>
+              <kbd className="cmdk__esc">{t('esc')}</kbd>
             </div>
             <div className="cmdk__list" id="cmdk-list" role="listbox" ref={listRef}>
-              {results.length === 0 && <div className="cmdk__empty">No matches.</div>}
+              {results.length === 0 && <div className="cmdk__empty">{t('empty')}</div>}
               {results.map((cmd, i) => {
                 const showGroup = cmd.group !== lastGroup;
                 lastGroup = cmd.group;
@@ -236,7 +238,7 @@ export default function CommandPalette() {
                       onClick={() => exec(cmd)}
                     >
                       <span className="cmdk__label">
-                        {cmd.id === 'act-email' && copied ? 'Copied ✓' : cmd.label}
+                        {cmd.id === 'act-email' && copied ? t('actionEmailCopied') : cmd.label}
                       </span>
                       {cmd.hint && <span className="cmdk__hint">{cmd.hint}</span>}
                     </button>

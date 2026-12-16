@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import SceneEnv from './SceneEnv';
 
 /**
  * Glossy sphere cluster for the v2 hero. Spheres are pulled toward a shared
@@ -81,21 +81,6 @@ function step(bodies: Body[], center: THREE.Vector3, pointer: THREE.Vector3 | nu
   }
 }
 
-function Environment() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  return null;
-}
-
 function Cluster({ pointerNdc, animate }: { pointerNdc: React.MutableRefObject<THREE.Vector2 | null>; animate: boolean }) {
   const { viewport, camera, invalidate } = useThree();
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
@@ -165,7 +150,10 @@ function Cluster({ pointerNdc, animate }: { pointerNdc: React.MutableRefObject<T
 
     const time = state.clock.elapsedTime;
     drifting.set(center.x + Math.sin(time * 0.35) * 0.12, center.y + Math.sin(time * 0.5) * 0.14, 0);
-    step(bodies, drifting, pointer, k, dt);
+    // scrolling past the hero bursts the cluster apart and lifts it
+    const burst = Math.min(window.scrollY / window.innerHeight, 1);
+    drifting.y += burst * viewport.height * 0.5;
+    step(bodies, drifting, pointer, k * (1 + burst * 0.9), dt);
     bodies.forEach((b, i) => meshes.current[i]?.position.copy(b.p));
   });
 
@@ -239,7 +227,7 @@ export default function HeroScene() {
         <ambientLight intensity={0.5} />
         <directionalLight position={[4, 6, 5]} intensity={1.6} />
         <directionalLight position={[-5, -2, 3]} intensity={0.4} />
-        <Environment />
+        <SceneEnv />
         <Cluster pointerNdc={pointerNdc} animate={animate} />
       </Canvas>
     </div>

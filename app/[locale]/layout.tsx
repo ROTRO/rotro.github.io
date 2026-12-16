@@ -6,6 +6,7 @@ import { Space_Grotesk, IBM_Plex_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE, SITE_URL } from '@/lib/site';
 import { routing } from '@/i18n/routing';
+import { localizedPath, pageAlternates } from '@/lib/seo';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${SITE.personName} — ${t('role')}`,
+      default: t('homeTitle'),
       template: `%s — ${SITE.personName}`,
     },
     description: t('siteDescription'),
@@ -48,25 +49,33 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       icon: '/favicon.svg',
       apple: '/favicon.svg',
     },
-    alternates: {
-      canonical: locale === routing.defaultLocale ? '/' : `/${locale}`,
-      languages: {
-        en: '/',
-        fr: '/fr',
-      },
-    },
+    keywords: [
+      'Bilel Hedhli',
+      'full-stack engineer',
+      'technical lead',
+      'freelance developer Tunisia',
+      'AWS architect',
+      'Angular',
+      'React',
+      'Next.js',
+      'Node.js',
+      'NestJS',
+      'Flutter',
+    ],
+    alternates: pageAlternates(locale, '/'),
     openGraph: {
       type: 'website',
       siteName: `${SITE.brandName} — ${SITE.personName}`,
-      title: `${SITE.personName} — ${t('role')}`,
+      title: t('homeTitle'),
       description: t('ogDescription'),
-      url: locale === routing.defaultLocale ? SITE_URL : `${SITE_URL}/${locale}`,
+      url: localizedPath(locale, '/'),
       images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: SITE.personName }],
-      locale,
+      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
+      alternateLocale: locale === 'fr' ? ['en_US'] : ['fr_FR'],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${SITE.personName} — ${t('role')}`,
+      title: t('homeTitle'),
       description: t('ogDescription'),
       images: ['/og-image.jpg'],
     },
@@ -75,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0e14',
+  themeColor: '#05060f',
   width: 'device-width',
   initialScale: 1,
 };

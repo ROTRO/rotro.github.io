@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import type { BestRun } from '@/lib/game/deployRun';
 
 /**
@@ -9,6 +10,7 @@ import type { BestRun } from '@/lib/game/deployRun';
  * 'dr-best', written by the game). Renders nothing until they've won a run.
  */
 export default function GameBadge() {
+  const t = useTranslations('gameBadge');
   const [best, setBest] = useState<BestRun | null>(null);
 
   useEffect(() => {
@@ -27,9 +29,9 @@ export default function GameBadge() {
   if (!best) return null;
 
   return (
-    <Link className="game-badge" href="/play" title="Beat your best run">
-      <span aria-hidden="true">🏆</span> Best deploy: <b>{best.grade}</b> ·{' '}
-      {best.score.toLocaleString()} pts
+    <Link className="game-badge" href="/play" title={t('title')}>
+      <span aria-hidden="true">🏆</span> {t('prefix')} <b>{best.grade}</b> ·{' '}
+      {best.score.toLocaleString()} {t('pts')}
     </Link>
   );
 }

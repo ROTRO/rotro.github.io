@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import Header from './Header';
 import Cursor from './Cursor';
 import ScrollProgress from './ScrollProgress';
@@ -11,6 +12,7 @@ import SmoothScroll from './SmoothScroll';
 import Preloader from './Preloader';
 import CommandPalette from './CommandPalette';
 import KonamiCode from './KonamiCode';
+import VaporwaveMode from './VaporwaveMode';
 import { usePageEffects } from './usePageEffects';
 
 /**
@@ -22,6 +24,7 @@ import { usePageEffects } from './usePageEffects';
  */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const t = useTranslations('skip');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -32,7 +35,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {t('toContent')}
       </a>
       <Preloader />
       <ScrollProgress />
@@ -42,6 +45,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <SectionDots />
       <CommandPalette />
       <KonamiCode />
+      <VaporwaveMode />
       <SmoothScroll pathname={pathname} />
       <ScrollFx pathname={pathname} />
     </>

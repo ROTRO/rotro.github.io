@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,6 +9,9 @@ import Footer from '@/components/v2/Footer';
 import HeroSceneGate from '@/components/v2/HeroSceneGate';
 import Roll from '@/components/v2/Roll';
 import Words from '@/components/v2/Words';
+import GemFieldGate from '@/components/v2/GemFieldGate';
+import CosmosSection from '@/components/v2/CosmosSection';
+import PageObjectGate from '@/components/v2/PageObjectGate';
 import WorkCard from '@/components/v2/WorkCard';
 import { localizeProjects, projects } from '@/lib/projects';
 import { localizeRoles, roles } from '@/lib/experience';
@@ -46,7 +50,15 @@ export default async function HomeV2({ params }: Props) {
             <HeroSceneGate />
           </div>
           <div className="wrap grid hero__copy">
-            <h1 className="t-hero">{t('home.heroTitle')}</h1>
+            <h1 className="t-hero">
+              {t('home.heroTitle').split(' ').map((w, i) => (
+                <Fragment key={i}>
+                  <span className="mask">
+                    <span className="mask__in" style={{ '--i': i } as React.CSSProperties}>{w}</span>
+                  </span>{' '}
+                </Fragment>
+              ))}
+            </h1>
             <div className="hero__aside">
               <p>{t('home.heroSub')}</p>
               <div className="ctas">
@@ -64,6 +76,7 @@ export default async function HomeV2({ params }: Props) {
         </section>
 
         <section className="section wrap grid statement">
+          <PageObjectGate kind="knot" />
           <Words className="t-statement" text={t('home.intro')} />
         </section>
 
@@ -85,7 +98,29 @@ export default async function HomeV2({ params }: Props) {
           </div>
         </section>
 
+        <CosmosSection label={t('home.cosmosLabel')} captions={t.raw('home.cosmos') as string[]} />
+
+        <section className="section wrap">
+          <h2 className="t-h2" data-rv>{t('home.expTitle')}</h2>
+          <div className="rows">
+            {recent.map((r) => (
+              <div className="grid row" key={`${r.company}-${r.period}`} data-rv>
+                <span className="row__co">{r.company}</span>
+                <span className="row__title">{r.title}</span>
+                <span className="row__when t-meta">{cleanRange(r.period)}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 'clamp(32px, 6vh, 64px)' }} data-rv>
+            <Link className="pill pill--ghost has-roll" href={v2Href('/experience')}>
+              <Roll text={t('common.fullExperience')} />
+              <ArrowRight size={18} weight="bold" className="nudge" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
         <section className="section block">
+          <GemFieldGate />
           <div className="kinetic" aria-hidden="true">
             <span className="kinetic__line" data-kinetic="1">{t('home.gameLine1')}</span>
             <span className="kinetic__line" data-kinetic="-1">{t('home.gameLine2')}</span>
@@ -107,25 +142,6 @@ export default async function HomeV2({ params }: Props) {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="section wrap">
-          <h2 className="t-h2" data-rv>{t('home.expTitle')}</h2>
-          <div className="rows">
-            {recent.map((r) => (
-              <div className="grid row" key={`${r.company}-${r.period}`} data-rv>
-                <span className="row__co">{r.company}</span>
-                <span className="row__title">{r.title}</span>
-                <span className="row__when t-meta">{cleanRange(r.period)}</span>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: 'clamp(32px, 6vh, 64px)' }} data-rv>
-            <Link className="pill pill--ghost has-roll" href={v2Href('/experience')}>
-              <Roll text={t('common.fullExperience')} />
-              <ArrowRight size={18} weight="bold" className="nudge" aria-hidden="true" />
-            </Link>
           </div>
         </section>
       </main>

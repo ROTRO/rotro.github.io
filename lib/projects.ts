@@ -7,7 +7,7 @@ import type { Project } from './types';
  * French translation of its translatable copy; use `localizeProjects` to
  * resolve a list for a given locale.
  */
-export const projects: Project[] = [
+const catalogue: Project[] = [
   {
     id: 'fitcore',
     kind: 'Personal project',
@@ -302,11 +302,11 @@ export const projects: Project[] = [
     name: 'Real-time healthcare SaaS',
     tagline: 'eSteps Health · Remote · Boston, MA-based startup',
     cover: null,
-    desc: 'Real-time healthcare SaaS — contributed backend and full-stack development on a Node.js / Angular / AWS platform with real-time patient monitoring. Part of the engineering team behind the product that won first prize at Orange POESAM 2023.',
+    desc: 'A real-time healthcare SaaS for patient monitoring, built on Node.js, Angular and AWS. I worked on the backend and across the stack as part of the engineering team. The product won first prize at Orange POESAM 2023.',
     feats: [
       'Real-time monitoring platform on Node.js, Angular & AWS',
       'Backend development & MongoDB performance work',
-      'Part of the engineering team, delivery & reliability',
+      'Releases and reliability work within the engineering team',
       '★ First Prize — Orange POESAM 2023',
     ],
     stack: ['Node.js', 'Angular', 'AWS', 'MongoDB'],
@@ -315,7 +315,7 @@ export const projects: Project[] = [
     fr: {
       kind: 'Professionnel · Contributeur',
       tagline: 'eSteps Health · À distance · startup basée à Boston, MA',
-      desc: 'SaaS santé en temps réel — contribution au développement backend et full-stack d’une plateforme Node.js / Angular / AWS avec suivi patient en temps réel. Membre de l’équipe d’ingénierie derrière le produit lauréat du premier prix Orange POESAM 2023.',
+      desc: 'Un SaaS santé de suivi patient en temps réel, construit sur Node.js, Angular et AWS. J’ai travaillé sur le backend et sur l’ensemble de la stack au sein de l’équipe d’ingénierie. Le produit a remporté le premier prix à Orange POESAM 2023.',
       feats: [
         'Plateforme de suivi en temps réel sur Node.js, Angular & AWS',
         'Développement backend & optimisation MongoDB',
@@ -327,26 +327,26 @@ export const projects: Project[] = [
   {
     id: 'aquadeep',
     kind: 'Professional · Technical Lead',
-    year: '2024–25',
+    year: '2024–26',
     live: null,
     name: 'Cloud platforms & reliability',
     tagline: 'Aquadeep',
     cover: null,
-    desc: 'Technical leadership on AWS architectures, scalable services and CI/CD modernization — balancing speed of delivery with production stability and operational excellence.',
+    desc: 'As technical lead, I design the AWS architecture and services, lead the engineering team and run the CI/CD pipelines. The work is about releasing quickly without breaking production.',
     feats: [
-      'Scalable AWS architecture & services',
-      'CI/CD modernization & faster, more reliable deploys',
-      'Improved uptime via modern DevOps practices',
+      'AWS architecture and services',
+      'CI/CD pipelines with fewer manual release steps',
+      'Uptime improvements through DevOps practices',
     ],
     stack: ['AWS', 'CI/CD', 'Leadership'],
     shape: null,
     gallery: [],
     fr: {
       kind: 'Professionnel · Lead technique',
-      desc: 'Direction technique sur les architectures AWS, les services scalables et la modernisation CI/CD — en équilibrant vitesse de livraison, stabilité en production et excellence opérationnelle.',
+      desc: 'En tant que lead technique, je conçois l’architecture et les services AWS, je dirige l’équipe d’ingénierie et je gère les pipelines CI/CD. L’objectif : livrer vite sans casser la production.',
       feats: [
-        'Architecture & services AWS scalables',
-        'Modernisation CI/CD & déploiements plus rapides et fiables',
+        'Architecture et services AWS',
+        'Pipelines CI/CD avec moins d’étapes manuelles',
         'Amélioration de la disponibilité via des pratiques DevOps modernes',
       ],
     },
@@ -359,11 +359,11 @@ export const projects: Project[] = [
     name: 'Enterprise full-stack delivery',
     tagline: 'RMSoftware',
     cover: null,
-    desc: 'Full-stack product work spanning Angular, NestJS, Flutter and Ionic with a strong emphasis on secure design patterns, microservices boundaries and pragmatic infrastructure choices. Acting as systems architect across deployment strategy.',
+    desc: 'Full-stack work on web and mobile apps with Angular, NestJS, Flutter and Ionic. I also define the microservices structure, the security model and the deployment strategy on AWS.',
     feats: [
       'AWS architectures for production workloads',
-      'Angular, NestJS, Flutter & Ionic delivery',
-      'Security best practices — auth & data protection',
+      'Web and mobile apps with Angular, NestJS, Flutter & Ionic',
+      'Authentication, authorization & data protection',
       'Microservices structure & deployment strategy',
     ],
     stack: ['Angular', 'NestJS', 'Flutter', 'Ionic'],
@@ -371,7 +371,7 @@ export const projects: Project[] = [
     gallery: [],
     fr: {
       kind: 'Professionnel · Full-Stack',
-      desc: 'Travail full-stack couvrant Angular, NestJS, Flutter et Ionic, avec un fort accent sur les patterns de sécurité, les frontières microservices et des choix d’infrastructure pragmatiques. Rôle d’architecte systèmes sur la stratégie de déploiement.',
+      desc: 'Développement full-stack d’applications web et mobiles avec Angular, NestJS, Flutter et Ionic. Je définis aussi la structure en microservices, le modèle de sécurité et la stratégie de déploiement sur AWS.',
       feats: [
         'Architectures AWS pour charges de production',
         'Livraison Angular, NestJS, Flutter & Ionic',
@@ -386,21 +386,59 @@ export const projects: Project[] = [
     year: '2026',
     live: 'https://novavespera.pro/',
     name: 'Novavespera',
-    tagline: 'Portfolio & brand presence',
+    tagline: 'This website',
     cover: null,
-    desc: 'A focused showcase for engineering work, leadership and cloud-forward delivery — built for clarity, performance and credibility with prospective partners and hiring teams.',
-    feats: ['Performance-first build', 'SEO & accessibility', 'Clear, credible brand presence'],
-    stack: ['React', 'Performance', 'SEO'],
+    desc: 'My portfolio site, built with Next.js and TypeScript. It is bilingual, statically rendered, and includes a WebGL hero, scroll animations and a small platformer game.',
+    feats: [
+      'Bilingual EN/FR with localized SEO metadata and structured data',
+      'WebGL hero and GSAP scroll scenes, gated for reduced motion and low-power devices',
+      'Deploy Run — a playable Phaser platformer built into the site',
+      'Command palette, case-study deep links and static project pages',
+    ],
+    stack: ['Next.js 14', 'TypeScript', 'GSAP', 'Three.js', 'next-intl', 'Phaser'],
     shape: null,
     gallery: [],
     fr: {
       kind: 'Personnel · Marque',
-      tagline: 'Portfolio & présence de marque',
-      desc: 'Une vitrine ciblée pour le travail d’ingénierie, le leadership et la livraison cloud-first — pensée pour la clarté, la performance et la crédibilité auprès de partenaires et recruteurs potentiels.',
-      feats: ['Build orienté performance', 'SEO & accessibilité', 'Présence de marque claire et crédible'],
+      tagline: 'Ce site',
+      desc: 'Mon site portfolio, construit avec Next.js et TypeScript. Il est bilingue, rendu statiquement, et comprend un hero WebGL, des animations au scroll et un petit jeu de plateforme.',
+      feats: [
+        'Bilingue EN/FR avec métadonnées SEO localisées et données structurées',
+        'Hero WebGL et scènes de scroll GSAP, désactivés en mouvement réduit et sur appareils modestes',
+        'Deploy Run — un jeu de plateforme Phaser jouable, intégré au site',
+        'Palette de commandes, liens directs vers les études de cas et pages projet statiques',
+      ],
     },
   },
 ];
+
+/**
+ * Display order: client and team work first, then full products, then
+ * personal builds. Anything not listed keeps its catalogue position after these.
+ */
+const ORDER = [
+  'aquadeep',
+  'rms',
+  'esteps',
+  'orizon',
+  'ipacss',
+  'cafe-caisse',
+  'visionnaire',
+  'fitcore',
+  'echo',
+  'eya',
+  'novavespera',
+];
+
+const rank = (id: string) => {
+  const i = ORDER.indexOf(id);
+  return i === -1 ? ORDER.length : i;
+};
+
+export const projects: Project[] = [...catalogue].sort((x, y) => rank(x.id) - rank(y.id));
+
+/** Projects shown as cards on the home page, in order. */
+export const HOME_FEATURED_IDS = ['aquadeep', 'rms', 'esteps', 'orizon'];
 
 /** Resolve a project list for the given locale, merging `fr` overrides onto the English base. */
 export function localizeProjects(items: Project[], locale: string): Project[] {

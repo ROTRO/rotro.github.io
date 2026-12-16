@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 import Brand from './Brand';
 import SoundToggle from './SoundToggle';
 import { NAV } from '@/lib/site';
@@ -11,6 +11,9 @@ import { NAV } from '@/lib/site';
 /** Fixed top header: brand, primary nav (Next Link), status, mobile toggle. */
 export default function Header() {
   const tNav = useTranslations('nav');
+  const t = useTranslations('header');
+  const tLang = useTranslations('language');
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -46,21 +49,34 @@ export default function Header() {
           <button
             type="button"
             className="cmdk-hint"
-            aria-label="Open command palette"
+            aria-label={t('cmdkAria')}
             onClick={() => window.dispatchEvent(new CustomEvent('nv:cmdk'))}
           >
             <kbd>Ctrl</kbd>
             <kbd>K</kbd>
           </button>
           <SoundToggle />
-          <div className="hdr__status">
-            <span className="status-dot" />
-            <span>Available for work</span>
+          <div className="langs" role="group" aria-label={tLang('label')}>
+            {routing.locales.map((l) => (
+              <Link
+                key={l}
+                href={pathname}
+                locale={l}
+                hrefLang={l}
+                aria-current={l === locale ? 'true' : undefined}
+              >
+                {tLang(l)}
+              </Link>
+            ))}
           </div>
+          <Link className="hdr__status" href="/contact">
+            <span className="status-dot" />
+            <span>{t('status')}</span>
+          </Link>
         </div>
         <button
           className="nav-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? t('menuClose') : t('menuOpen')}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >

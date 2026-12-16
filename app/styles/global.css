@@ -1,21 +1,23 @@
 /* ============================================================
    Bilel Hedhli — Portfolio
-   Technical & engineered system · teal on near-black
+   Vaporwave orbit · indigo + aurora green on void black-blue
    ============================================================ */
 
 :root {
-  --bg:        #0a0e14;
-  --bg-1:      #0d121a;
-  --bg-2:      #111823;
-  --text:      #e8eff6;
-  --muted:     #8a97a6;
-  --faint:     #5a6675;
-  --border:    #1a222d;
-  --border-1:  #27313e;
-  --accent:    #2dd4bf;
-  --accent-2:  #36b8da;
-  --accent-dim:#16302f;
-  --accent-glow: rgba(45, 212, 191, 0.45);
+  --bg:        #05060f;
+  --bg-1:      #080a19;
+  --bg-2:      #0d1026;
+  --text:      #eceeff;
+  --muted:     #979dc2;
+  --faint:     #6b7299;
+  --border:    #161a35;
+  --border-1:  #262b52;
+  --accent:    #3dffc4;
+  --accent-2:  #6c7bff;
+  --accent-dim:#11332f;
+  --accent-glow: rgba(61, 255, 196, 0.45);
+  --indigo-glow: rgba(108, 123, 255, 0.45);
+  --grad: linear-gradient(100deg, #6c7bff 0%, #3dffc4 100%);
   --warn:      #e8c468;
 
   --mono: var(--font-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -413,7 +415,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margi
   align-items: flex-start;
   justify-content: center;
   padding: clamp(4.5rem, 14vh, 9rem) var(--gut) 2rem;
-  background: rgba(4, 6, 10, 0.72);
+  background: rgba(3, 4, 10, 0.72);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -421,7 +423,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margi
   width: min(100%, 560px);
   background: var(--bg-1);
   border: 1px solid var(--border-1);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(45, 212, 191, 0.04);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(61, 255, 196, 0.04);
   overflow: hidden;
 }
 .cmdk__head {
@@ -541,8 +543,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margi
 }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  70% { box-shadow: 0 0 0 7px rgba(45,212,191,0); }
-  100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); }
+  70% { box-shadow: 0 0 0 7px rgba(61, 255, 196,0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 255, 196,0); }
 }
 
 .nav-toggle { display: none; background: none; border: 1px solid var(--border-1); color: var(--text); width: 40px; height: 40px; cursor: pointer; }
@@ -571,7 +573,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margi
   color: #04130f;
   font-weight: 600;
 }
-.btn--primary:hover { background: #5ee6d5; border-color: #5ee6d5; }
+.btn--primary:hover { background: #8dffdc; border-color: #8dffdc; }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- cards / surfaces ---------- */
@@ -684,7 +686,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margi
 @media (max-width: 1100px) { .sec-dots { display: none; } }
 
 /* ---------- lightbox ---------- */
-.lb { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: rgba(4,6,10,0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: clamp(1rem,4vw,3rem); }
+.lb { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: rgba(3, 4, 10,0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: clamp(1rem,4vw,3rem); }
 .lb.on { display: flex; }
 .lb__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-height: 100%; }
 .lb__img { max-height: 84vh; max-width: min(92vw, 1100px); border-radius: 14px; border: 1px solid var(--border-1); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }

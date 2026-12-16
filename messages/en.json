@@ -1,8 +1,9 @@
 {
   "meta": {
-    "role": "Full-Stack Engineer & Technical Lead",
-    "siteDescription": "Full-stack engineer, technical lead, and cloud solutions specialist building secure, scalable systems on AWS — from architecture to deployment.",
-    "ogDescription": "Building secure, scalable systems on AWS — from architecture to deployment."
+    "role": "Technical Lead & Full-Stack Engineer",
+    "siteDescription": "Bilel Hedhli is a full-stack engineer and technical lead in Tunis. Web and mobile apps with Angular, NestJS, React and Flutter, deployed on AWS. Available for freelance projects.",
+    "ogDescription": "Full-stack engineer and technical lead in Tunis. Web and mobile apps on AWS. Available for freelance projects.",
+    "homeTitle": "Bilel Hedhli — Freelance Full-Stack Engineer & Technical Lead"
   },
   "nav": {
     "home": "Home",
@@ -14,9 +15,10 @@
   },
   "header": {
     "cmdkAria": "Open command palette",
-    "status": "Available for work",
+    "status": "Open to projects",
     "menuOpen": "Open menu",
-    "menuClose": "Close menu"
+    "menuClose": "Close menu",
+    "homeAria": "Bilel Hedhli — home"
   },
   "language": {
     "label": "Language",
@@ -32,7 +34,7 @@
     "label": "Sound"
   },
   "preloader": {
-    "hint": "Initialising systems"
+    "hint": "Loading"
   },
   "cmdk": {
     "ariaLabel": "Command palette",
@@ -61,94 +63,147 @@
       "chipYears": "5+ Years",
       "chipRole": "Technical Lead",
       "chipLocation": "Tunis · UTC+1",
-      "desc": "Full-stack engineer & technical lead building secure, scalable systems on AWS — from architecture to deployment.",
+      "desc": "I build web and mobile apps and the AWS infrastructure they run on. Currently technical lead at Aquadeep and full-stack engineer at RMSoftware, and available for freelance projects.",
       "ctaWork": "View work",
       "ctaAbout": "About me",
       "resume": "Résumé",
       "play": "Play the game",
-      "scroll": "Scroll to explore"
+      "scroll": "Scroll to explore",
+      "title1": "Full-stack engineer",
+      "title2": "and technical lead.",
+      "ctaStart": "Start a project"
     },
     "stats": {
-      "sectionLabel": "01 / BY THE NUMBERS",
-      "items": [
-        { "num": "5", "suf": "+", "lbl": "Building production systems" },
-        { "num": "3", "lbl": "Startups — shipped across healthtech, aquaculture & enterprise" },
-        { "num": "2023", "lbl": "POESAM first-prize team (eSteps Health)" },
-        { "num": "AWS", "lbl": "Architecture, CI/CD & deployment" }
-      ]
+      "sectionLabel": "02 / BY THE NUMBERS",
+      "years": "Years of professional experience",
+      "teams": "Companies worked with, in healthtech, aquaculture and enterprise software",
+      "projects": "Projects with a written case study",
+      "prize": "Prize at Orange POESAM 2023, with eSteps Health",
+      "prizeSuffix": "st",
+      "live": {
+        "requests": "Requests / day",
+        "uptime": "Uptime",
+        "latency": "Median latency"
+      }
     },
     "focus": {
-      "sectionLabel": "02 / FOCUS",
+      "sectionLabel": "03 / NOW",
       "heading1": "What I'm",
       "heading2": "doing now",
       "items": [
         {
           "idx": "001",
-          "h": "Leading cloud architecture at Aquadeep",
-          "p": "Designing scalable AWS systems, leading engineering and CI/CD pipelines, and driving uptime and reliability."
+          "h": "Technical lead at Aquadeep",
+          "p": "Designing the AWS architecture, running the CI/CD pipelines and leading engineering."
         },
         {
           "idx": "002",
-          "h": "Full-stack delivery at RMSoftware",
-          "p": "Architecting production workloads with Angular, NestJS, Flutter and Ionic — with security baked in from the start."
+          "h": "Full-stack engineer at RMSoftware",
+          "p": "Building production apps with Angular, NestJS, Flutter and Ionic, with security reviewed from the start."
         },
         {
           "idx": "003",
-          "h": "Exploring React, Vue & Next.js",
-          "p": "Continuously modernizing my stack and sharpening front-of-stack craft alongside backend and infrastructure work."
+          "h": "Learning React, Vue and Next.js",
+          "p": "This site is built with Next.js. I use side projects to try front-end tools before I use them at work."
         }
       ]
     },
     "featured": {
-      "sectionLabel": "03 / SELECTED WORK",
-      "heading1": "Things I've",
-      "heading2": "built & led",
+      "sectionLabel": "04 / SELECTED WORK",
+      "heading1": "Projects and",
+      "heading2": "case studies",
       "allProjects": "All projects",
       "enter": "Enter",
       "cards": {
         "esteps": {
           "title": "Real-time healthcare SaaS",
-          "desc": "Real-time healthcare SaaS — contributed backend and full-stack development on a Node.js / Angular / AWS platform with real-time patient monitoring. Part of the engineering team behind the product that won first prize at Orange POESAM 2023."
+          "desc": "Backend and full-stack work on a real-time patient-monitoring platform. The product won first prize at Orange POESAM 2023."
         },
         "aquadeep": {
-          "title": "Cloud platforms & reliability",
-          "desc": "Technical leadership on AWS architectures and CI/CD modernization — balancing delivery speed with production stability."
+          "title": "AWS architecture and CI/CD",
+          "desc": "As technical lead, I design the AWS architecture and run the release pipelines."
         },
         "rms": {
-          "title": "Enterprise full-stack delivery",
-          "desc": "Product work across Angular, NestJS, Flutter & Ionic with secure design patterns and microservices boundaries."
+          "title": "Enterprise web and mobile apps",
+          "desc": "Angular, NestJS, Flutter and Ionic apps, built as microservices with authentication and access control designed in."
         },
-        "novavespera": {
-          "title": "Novavespera",
-          "desc": "A focused portfolio & brand presence built for clarity, performance and credibility with hiring teams."
+        "orizon": {
+          "desc": "A wedding and event marketplace built as three apps: a React client, an Angular back-office and a NestJS API."
         }
       }
+    },
+    "platform": {
+      "sectionLabel": "01 / PLATFORM",
+      "heading1": "AI features I can",
+      "heading2": "add to your product",
+      "lead": "Three kinds of work I take on, alongside regular web and mobile builds.",
+      "items": [
+        {
+          "k": "inference",
+          "tag": "MODELS",
+          "h": "Inference",
+          "p": "Connect your app to a language model through an API you control: streamed responses, rate limits, cost tracking and a fallback for when the provider is down."
+        },
+        {
+          "k": "search",
+          "tag": "RETRIEVAL",
+          "h": "Search",
+          "p": "Search across your own documents and records, by keyword or by meaning, with filters and results that respect who is allowed to see what."
+        },
+        {
+          "k": "agents",
+          "tag": "AUTOMATION",
+          "h": "Agents",
+          "p": "Assistants that carry out tasks in your systems: look up an order, draft a reply, file a ticket. Every action is logged, and the risky ones wait for a person to approve."
+        }
+      ]
+    },
+    "banner": {
+      "kicker": "// how I work",
+      "title1": "Architecture, code",
+      "title2": "and deployment.",
+      "body": "On most projects I do all three, so there is no handoff between the person who designed the system and the person who runs it. You deal with one engineer, and what I build is what gets deployed.",
+      "cta": "Start a project",
+      "steps": [
+        {
+          "h": "Architecture",
+          "p": "I choose the AWS services, the data model and the service boundaries before any code is written."
+        },
+        {
+          "h": "Code",
+          "p": "I build the product itself: the front end, the API and the mobile app."
+        },
+        {
+          "h": "Deployment",
+          "p": "I set up the CI/CD pipeline and keep the system running in production."
+        }
+      ]
     }
   },
   "about": {
     "eyebrow": "About · profile.md",
-    "title1": "Engineer who",
-    "title2": "leads & ships.",
-    "bio1": "I'm <b>Bilel Hedhli</b> — a Technical Lead and Full-Stack Engineer based in Tunis, Tunisia, with <b>over 5 years</b> delivering innovative, scalable, cloud-driven software.",
-    "bio2": "I build complex systems with JavaScript technologies — <b>Angular, Node.js, React, Next.js</b> — integrate cloud platforms like <b>AWS, Firebase and Docker</b>, and streamline delivery with CI/CD pipelines. I've led cross-functional teams, modernized legacy codebases, and shipped real-time healthcare and business applications end to end.",
-    "bio3": "I care about <b>secure design</b>, clean architecture, and the operational discipline that keeps production systems fast and reliable.",
+    "title1": "Full-stack engineer",
+    "title2": "based in Tunis.",
+    "bio1": "I’m <b>Bilel Hedhli</b>, a technical lead and full-stack engineer based in Tunis, Tunisia. I have worked in software for <b>over 5 years</b>, across five companies.",
+    "bio2": "I work mostly in JavaScript and TypeScript: <b>Angular, Node.js, React and Next.js</b> for the application, <b>AWS, Firebase and Docker</b> underneath, and CI/CD pipelines for releases. I have led engineering teams, modernized legacy codebases, and worked on real-time healthcare and business applications.",
+    "bio3": "I pay attention to <b>security</b>, to code the next person can read, and to keeping production stable after launch.",
     "award": "★ First Prize, Orange POESAM 2023 — with eSteps Health",
     "facts": {
       "location": "Location",
       "locationValue": "Tunis, Tunisia",
       "experience": "Experience",
       "experienceValue": "5+ years",
-      "currentRole": "Current role",
-      "currentRoleValue": "Technical Lead",
+      "currentRole": "Current roles",
+      "currentRoleValue": "Tech Lead @ Aquadeep · Full-Stack @ RMSoftware",
       "focus": "Focus",
       "focusValue": "AWS · Architecture",
       "email": "Email",
       "availability": "Availability",
-      "availabilityValue": "● Open to work"
+      "availabilityValue": "● Available for projects"
     },
     "skills": {
-      "sectionLabel": "01 / CAPABILITIES",
-      "heading": "The toolkit",
+      "sectionLabel": "01 / SKILLS",
+      "heading": "Skills and tools",
       "languages": "Languages & frameworks",
       "cloud": "Cloud & delivery",
       "data": "Data",
@@ -166,26 +221,30 @@
       "cert1": "Introduction to Programming Using Java",
       "cert2": "Foundations of Cybersecurity",
       "cert3": "HTML5 Application Development Fundamentals"
-    }
+    },
+    "metaDesc": "About Bilel Hedhli: technical lead and full-stack engineer in Tunis with 5+ years of experience in Angular, Node.js, React and AWS.",
+    "photoAlt": "Portrait of Bilel Hedhli"
   },
   "experience": {
     "eyebrow": "Experience · 2020 → now",
-    "title1": "Five years,",
-    "title2": "five teams.",
-    "lead": "From hands-on full-stack delivery to leading engineers and owning cloud architecture — a track record of shipping reliable systems and measurable impact.",
-    "current": "Current"
+    "title1": "Work",
+    "title2": "experience.",
+    "lead": "Five roles since 2020: full-stack developer, IT project manager, and now technical lead responsible for AWS architecture.",
+    "current": "Current",
+    "metaDesc": "Work history of Bilel Hedhli: full-stack engineer and technical lead since 2020, at Aquadeep, RMSoftware, eSteps Health, NOVASOLVD and DnD Services."
   },
   "projects": {
     "eyebrowPrefix": "Selected work",
-    "title1": "Things I've",
-    "title2": "built & led.",
-    "lead": "A focused selection — platform engineering, cloud architecture and product delivery, with an emphasis on reliability, security and team outcomes.",
-    "moreLabel": "// Drag, browse, open — every project as a case study",
+    "title1": "Projects and",
+    "title2": "case studies.",
+    "lead": "Client and team projects come first, followed by products I designed and built on my own. Each one opens as a case study.",
+    "moreLabel": "// Drag or click a project to open its case study",
     "carousel": {
       "previous": "Previous",
       "next": "Next",
       "dragHint": "drag · click to open",
-      "viewCase": "View case"
+      "viewCase": "View case",
+      "open": "Open {name}"
     },
     "caseModal": {
       "close": "Close",
@@ -198,7 +257,8 @@
       "next": "Next",
       "previousProject": "Previous project",
       "nextProject": "Next project"
-    }
+    },
+    "metaDesc": "Case studies by Bilel Hedhli: AWS platforms, a healthcare SaaS, enterprise apps, a wedding marketplace, e-commerce and fitness apps."
   },
   "projectCase": {
     "caseStudy": "Case study",
@@ -210,25 +270,29 @@
     "sourcePrivate": "Source private",
     "allProjects": "All projects",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "metaTitle": "{name} — Case study",
+    "breadcrumbHome": "Home",
+    "breadcrumbProjects": "Projects",
+    "pagerLabel": "More case studies"
   },
   "contact": {
-    "eyebrow": "Contact · say hello",
-    "title": "Let's talk.",
-    "lead": "Open to engineering leadership, full-stack and cloud roles — and interesting collaborations. The fastest way to reach me is below.",
+    "eyebrow": "Contact",
+    "title": "Get in touch.",
+    "lead": "If you have a product to build, a platform that needs stabilising or a team that needs a technical lead, tell me about it. You can reach me through any of the channels below.",
     "labels": {
       "email": "Email",
       "phone": "Phone",
       "linkedin": "LinkedIn",
-      "portfolio": "Portfolio",
-      "location": "Location"
+      "location": "Location",
+      "github": "GitHub"
     },
     "availability": {
-      "title": "Available for work",
-      "desc": "Currently open to new opportunities and freelance engagements. Typical reply within 24 hours."
+      "title": "Open to projects",
+      "desc": "Available for freelance projects and new roles. I usually reply within 24 hours."
     },
     "footerHeadline1": "Prefer email?",
-    "footerHeadline2": "I read every one.",
+    "footerHeadline2": "Write to me directly.",
     "form": {
       "name": "Name",
       "namePlaceholder": "Your name",
@@ -239,10 +303,13 @@
       "message": "Message",
       "messagePlaceholder": "Tell me about the role or project…",
       "send": "Send message",
-      "sent": "Sent",
-      "note": "// encrypted · no spam",
-      "thanks": "✓ Thanks — I'll be in touch shortly."
-    }
+      "note": "Opens your email app with the message ready to send.",
+      "mailSubject": "Project enquiry from {name}",
+      "errName": "Please add your name.",
+      "errEmail": "Please add a valid email address.",
+      "errMessage": "Please write a short message."
+    },
+    "metaDesc": "Contact Bilel Hedhli, full-stack engineer and technical lead in Tunis. Available for freelance projects, technical leadership and AWS work."
   },
   "play": {
     "eyebrow": "Easter egg · canvas game",
@@ -254,22 +321,31 @@
     "keysMute": "mute",
     "keysRestart": "restart",
     "touchHint": "· touch controls on mobile",
-    "credit": "Phaser 3 · art: Sunny Land by ansimuz"
+    "credit": "Phaser 3 · art: Sunny Land by ansimuz",
+    "metaTitle": "Deploy Run — the game",
+    "metaDesc": "A career-themed pixel-art platformer built on Phaser 3. Collect commits, stomp bugs, grab coffee for a caffeinated shield, and ship to production.",
+    "ogTitle": "Deploy Run — a playable easter egg",
+    "ogDesc": "Two levels, power-up forms, a boss incident. A Phaser 3 pixel-art platformer — playable on desktop and phone.",
+    "ogAlt": "Deploy Run gameplay"
   },
   "notFound": {
     "eyebrow": "Error · 404",
-    "title1": "Lost the",
-    "title2": "thread.",
-    "lead": "That page doesn't exist — or moved. Let's get you back on track.",
-    "cta": "Back home"
+    "title1": "Page not",
+    "title2": "found.",
+    "lead": "This page doesn’t exist or has moved.",
+    "cta": "Back home",
+    "metaTitle": "Page not found",
+    "projects": "See the work",
+    "contact": "Get in touch"
   },
   "footer": {
     "navigate": "Navigate",
     "elsewhere": "Elsewhere",
-    "startConversation": "Start a conversation",
-    "tagline": "Full-Stack · Cloud · Leadership",
-    "defaultHeadline1": "Let's build",
-    "defaultHeadline2": "something solid."
+    "startConversation": "Contact me",
+    "tagline": "Full-stack engineer · Technical lead · Tunis",
+    "defaultHeadline1": "Have a project?",
+    "defaultHeadline2": "Let’s talk about it.",
+    "email": "Email"
   },
   "v2": {
     "nav": {
@@ -310,7 +386,13 @@
       "gameBody": "Deploy Run is a pixel-art platformer about my job: two levels, a boss incident to resolve, and touch controls for phones.",
       "gameCta": "Play Deploy Run",
       "gameAlt": "Deploy Run gameplay: a fox platforming through a jungle level, collecting gems",
-      "expTitle": "Where I've worked"
+      "expTitle": "Where I've worked",
+      "cosmosLabel": "A black hole and quasar in deep space",
+      "cosmos": [
+        "I like hard problems.",
+        "Distributed systems, cloud, real-time data.",
+        "Then I make them boring to run."
+      ]
     },
     "footer": {
       "contact": "Contact",

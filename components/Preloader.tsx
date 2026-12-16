@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { SITE } from '@/lib/site';
 
 /**
@@ -10,6 +11,7 @@ import { SITE } from '@/lib/site';
  * skipped entirely under prefers-reduced-motion.
  */
 export default function Preloader() {
+  const t = useTranslations('preloader');
   const [visible, setVisible] = useState(true);
   const [pct, setPct] = useState(0);
   const [exiting, setExiting] = useState(false);
@@ -89,7 +91,7 @@ export default function Preloader() {
         <span className="preloader__bar">
           <span className="preloader__fill" style={{ transform: `scaleX(${pct / 100})` }} />
         </span>
-        <span className="preloader__hint">Initialising systems</span>
+        <span className="preloader__hint">{t('hint')}</span>
       </div>
     </div>
   );

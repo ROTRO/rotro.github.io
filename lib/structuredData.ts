@@ -1,18 +1,23 @@
 import { SITE, SITE_URL } from './site';
 import { projects } from './projects';
+import { roles } from './experience';
+import { localizedPath } from './seo';
 
 type Json = Record<string, unknown>;
+
+const PERSON_ID = `${SITE_URL}/#person`;
 
 /** schema.org Person — identity graph for the site author. */
 export function personSchema(): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: SITE.personName,
     alternateName: SITE.brandName,
     url: SITE_URL,
     image: `${SITE_URL}/og-image.jpg`,
-    jobTitle: 'Full-Stack Engineer & Technical Lead',
+    jobTitle: SITE.role,
     email: `mailto:${SITE.email}`,
     telephone: SITE.phone,
     address: {
@@ -20,18 +25,25 @@ export function personSchema(): Json {
       addressLocality: 'Tunis',
       addressCountry: 'TN',
     },
-    sameAs: [
-      'https://linkedin.com/in/bilel-hedhli',
-      'https://github.com/rotro',
-      'https://novavespera.pro',
+    worksFor: roles
+      .filter((r) => r.current)
+      .map((r) => ({ '@type': 'Organization', name: r.company })),
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Higher Institute of Technology, Rades' },
+      { '@type': 'CollegeOrUniversity', name: 'Higher Institute of Technology, Bizerte' },
     ],
+    award: 'First Prize, Orange POESAM 2023 (eSteps Health team)',
+    sameAs: [SITE.linkedin, SITE.github],
     knowsAbout: [
       'AWS',
       'Cloud Architecture',
       'Full-Stack Engineering',
       'Angular',
       'Node.js',
+      'NestJS',
       'React',
+      'Next.js',
+      'Flutter',
       'CI/CD',
       'Technical Leadership',
     ],
@@ -43,18 +55,21 @@ export function websiteSchema(): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: `${SITE.brandName} — ${SITE.personName}`,
+    '@id': `${SITE_URL}/#website`,
+    name: `${SITE.personName} — ${SITE.brandName}`,
+    alternateName: SITE.brandName,
     url: SITE_URL,
-    author: { '@type': 'Person', name: SITE.personName },
+    inLanguage: ['en', 'fr'],
+    author: { '@id': PERSON_ID },
   };
 }
 
 /** schema.org ItemList of CreativeWork — the project portfolio. */
-export function projectsSchema(): Json {
+export function projectsSchema(locale = 'en'): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Selected work — Bilel Hedhli',
+    name: `Selected work — ${SITE.personName}`,
     itemListElement: projects.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -63,9 +78,23 @@ export function projectsSchema(): Json {
         name: p.name,
         description: p.desc,
         keywords: p.stack.join(', '),
-        url: `${SITE_URL}/projects/${p.id}`,
+        url: `${SITE_URL}${localizedPath(locale, `/projects/${p.id}`)}`,
         ...(p.live ? { sameAs: p.live } : {}),
       },
+    })),
+  };
+}
+
+/** schema.org BreadcrumbList from `[label, path]` pairs (paths already locale-prefixed). */
+export function breadcrumbSchema(trail: [string, string][]): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: `${SITE_URL}${path === '/' ? '' : path}`,
     })),
   };
 }

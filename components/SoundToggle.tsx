@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { startAmbient, stopAmbient } from '@/lib/ambientSound';
 
 /**
@@ -9,6 +10,7 @@ import { startAmbient, stopAmbient } from '@/lib/ambientSound';
  * audio re-arms on the first user gesture (autoplay policy).
  */
 export default function SoundToggle() {
+  const t = useTranslations('sound');
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function SoundToggle() {
       type="button"
       className={`snd${on ? ' on' : ''}`}
       aria-pressed={on}
-      aria-label={on ? 'Disable ambient sound' : 'Enable ambient sound'}
+      aria-label={on ? t('disable') : t('enable')}
       onClick={toggle}
     >
       <span className="snd__bars" aria-hidden="true">
@@ -60,7 +62,7 @@ export default function SoundToggle() {
         <i />
         <i />
       </span>
-      <span className="snd__lbl">Sound</span>
+      <span className="snd__lbl">{t('label')}</span>
     </button>
   );
 }

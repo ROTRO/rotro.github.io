@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { SITE, SITE_URL, SOCIALS } from '@/lib/site';
 import { v2Href } from '@/lib/version';
 import Roll from './Roll';
+import FooterPitGate from './FooterPitGate';
 
 interface Props {
   /** "Next page" teaser above the footer (label + locale-less path). */
@@ -29,6 +30,7 @@ export default async function Footer({ next }: Props) {
       )}
 
       <footer className="foot">
+        <FooterPitGate />
         <Link className="foot__big has-roll" href={v2Href('/contact')}>
           <Roll text={t('common.talk')} />
           <ArrowUpRight weight="bold" aria-hidden="true" />
