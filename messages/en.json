@@ -133,28 +133,28 @@
       }
     },
     "platform": {
-      "sectionLabel": "01 / PLATFORM",
-      "heading1": "AI features I can",
-      "heading2": "add to your product",
-      "lead": "Three kinds of work I take on, alongside regular web and mobile builds.",
+      "sectionLabel": "01 / SERVICES",
+      "heading1": "What I can",
+      "heading2": "build for you",
+      "lead": "Three kinds of projects I take on, on my own or as part of your team.",
       "items": [
         {
-          "k": "inference",
-          "tag": "MODELS",
-          "h": "Inference",
-          "p": "Connect your app to a language model through an API you control: streamed responses, rate limits, cost tracking and a fallback for when the provider is down."
+          "k": "web",
+          "tag": "ANGULAR · REACT · NESTJS",
+          "h": "Web apps",
+          "p": "Dashboards, back-offices, marketplaces and SaaS products, with an Angular or React front end and a NestJS or Node.js API."
         },
         {
-          "k": "search",
-          "tag": "RETRIEVAL",
-          "h": "Search",
-          "p": "Search across your own documents and records, by keyword or by meaning, with filters and results that respect who is allowed to see what."
+          "k": "mobile",
+          "tag": "FLUTTER · IONIC",
+          "h": "Mobile apps",
+          "p": "Cross-platform apps built with Flutter or Ionic, running on the same backend as your web app."
         },
         {
-          "k": "agents",
-          "tag": "AUTOMATION",
-          "h": "Agents",
-          "p": "Assistants that carry out tasks in your systems: look up an order, draft a reply, file a ticket. Every action is logged, and the risky ones wait for a person to approve."
+          "k": "cloud",
+          "tag": "AWS · DOCKER · CI/CD",
+          "h": "Cloud and CI/CD",
+          "p": "AWS architecture, Docker, and release pipelines that deploy without manual steps. I can also take over an existing setup and stabilise it."
         }
       ]
     },
@@ -307,7 +307,11 @@
       "mailSubject": "Project enquiry from {name}",
       "errName": "Please add your name.",
       "errEmail": "Please add a valid email address.",
-      "errMessage": "Please write a short message."
+      "errMessage": "Please write a short message.",
+      "noteDirect": "Your message goes straight to my inbox.",
+      "sending": "Sending…",
+      "sent": "Message sent. I usually reply within 24 hours.",
+      "failed": "The message could not be sent. You can email me directly instead:"
     },
     "metaDesc": "Contact Bilel Hedhli, full-stack engineer and technical lead in Tunis. Available for freelance projects, technical leadership and AWS work."
   },

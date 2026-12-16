@@ -30,7 +30,7 @@ interface TextItem {
   p: string;
 }
 interface PlatformItem extends TextItem {
-  k: 'inference' | 'search' | 'agents';
+  k: 'web' | 'mobile' | 'cloud';
   tag: string;
 }
 
@@ -44,26 +44,22 @@ const ICON = {
 };
 
 const PLATFORM_ICONS: Record<PlatformItem['k'], React.ReactNode> = {
-  inference: (
+  web: (
     <svg {...ICON}>
-      <rect x="6" y="6" width="12" height="12" rx="2" />
-      <path d="M9.5 9.5h5v5h-5z" />
-      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+      <path d="M2.5 9h19M6 6.5h.01M9 6.5h.01M8 13.5l-2 2 2 2M12 13.5l2 2-2 2" />
     </svg>
   ),
-  search: (
+  mobile: (
     <svg {...ICON}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m20.5 20.5-5.4-5.4" />
-      <path d="M7.5 10.5h6M10.5 7.5v6" />
+      <rect x="6.5" y="2" width="11" height="20" rx="2.5" />
+      <path d="M10.5 5h3M10 18.5h4" />
     </svg>
   ),
-  agents: (
+  cloud: (
     <svg {...ICON}>
-      <circle cx="12" cy="5" r="2.2" />
-      <circle cx="5" cy="18" r="2.2" />
-      <circle cx="19" cy="18" r="2.2" />
-      <path d="M12 7.2v4.3M12 11.5 6.3 16.2M12 11.5l5.7 4.7M7.2 18h9.6" />
+      <path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18.5z" />
+      <path d="M12 16v-5M9.8 13.2 12 11l2.2 2.2" />
     </svg>
   ),
 };
@@ -197,7 +193,7 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="section chapter" data-screen-label="Home — Platform">
+        <section className="section chapter" data-screen-label="Home — Services">
           <span className="chapter__ghost" aria-hidden="true">01</span>
           <div className="wrap">
             <div className="sec-head">

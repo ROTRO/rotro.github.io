@@ -124,3 +124,11 @@ an API key in your name.
 - **Old hero video.** `public/assets/hero.mp4` and `hero-poster.jpg` are no longer used by the home page. Delete them if you do not want them back.
 - **Hidden vaporwave theme.** Type `vaporwave` on any page (not inside a form field) to switch it on; type it again to switch it off. It lasts for the browser tab's session. There is no way to trigger it on a phone without a keyboard.
 - **Copy audit.** Experience bullets and project descriptions were reworded to remove vague claims. Check that each line still describes what you really did, especially at Aquadeep and RMSoftware.
+
+## Added with the services / contact / share-image update
+
+- **Turn on direct contact-form delivery.** The form posts to `/api/contact`, which sends through Resend. Until a key is set it keeps opening the visitor's mail app. To switch it on: create a Resend account, add `RESEND_API_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. Optional: `CONTACT_TO` (inbox; defaults to the site email) and `CONTACT_FROM` (a sender on a domain you verified in Resend; without it only the Resend account owner's address receives mail).
+- **Case-study numbers (still needed from you).** For Aquadeep, RMSoftware and eSteps Health: team size you led, deploy time or release frequency before/after, uptime, number of users or sites. Add them to `lib/projects.ts` and `lib/experience.ts`.
+- **Search Console and Bing Webmaster Tools.** Verify novavespera.pro and submit `https://novavespera.pro/sitemap.xml`.
+- **Share image.** Now generated at `/api/og` (`?locale=fr` for French). After deploying, re-scrape the home URL in LinkedIn Post Inspector so the new image replaces the cached one.
+- The "Platform cards (Inference, Search, Agents)" item above is resolved: the cards now show Web apps, Mobile apps, and Cloud and CI/CD.

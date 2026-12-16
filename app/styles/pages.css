@@ -677,3 +677,9 @@ html[data-theme='vaporwave'] .stats { background: linear-gradient(180deg, rgba(2
 @media (prefers-reduced-motion: reduce) {
   .vw__floor { animation: none; }
 }
+
+/* contact form: honeypot + delivery status */
+.field__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form__status { margin: 0.9rem 0 0; min-height: 1.4em; font-size: 0.92rem; color: var(--accent); }
+.form__status:empty { display: none; }
+.form__status a { color: var(--text); text-decoration: underline; }

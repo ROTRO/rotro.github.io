@@ -133,28 +133,28 @@
       }
     },
     "platform": {
-      "sectionLabel": "01 / PLATEFORME",
-      "heading1": "Des fonctions IA à",
-      "heading2": "ajouter à votre produit",
-      "lead": "Trois types de missions que je prends, en plus du développement web et mobile classique.",
+      "sectionLabel": "01 / SERVICES",
+      "heading1": "Ce que je peux",
+      "heading2": "développer pour vous",
+      "lead": "Trois types de projets que je prends, seul ou intégré à votre équipe.",
       "items": [
         {
-          "k": "inference",
-          "tag": "MODÈLES",
-          "h": "Inférence",
-          "p": "Connecter votre application à un modèle de langage via une API que vous contrôlez : réponses en streaming, limites de débit, suivi des coûts et solution de repli quand le fournisseur est indisponible."
+          "k": "web",
+          "tag": "ANGULAR · REACT · NESTJS",
+          "h": "Applications web",
+          "p": "Tableaux de bord, back-offices, marketplaces et produits SaaS, avec un front-end Angular ou React et une API NestJS ou Node.js."
         },
         {
-          "k": "search",
-          "tag": "RECHERCHE",
-          "h": "Recherche",
-          "p": "Une recherche dans vos propres documents et données, par mot-clé ou par sens, avec des filtres et des résultats qui respectent les droits d’accès de chacun."
+          "k": "mobile",
+          "tag": "FLUTTER · IONIC",
+          "h": "Applications mobiles",
+          "p": "Applications multiplateformes développées avec Flutter ou Ionic, sur le même backend que votre application web."
         },
         {
-          "k": "agents",
-          "tag": "AUTOMATISATION",
-          "h": "Agents",
-          "p": "Des assistants qui exécutent des tâches dans vos systèmes : retrouver une commande, rédiger une réponse, ouvrir un ticket. Chaque action est journalisée, et les plus sensibles attendent une validation humaine."
+          "k": "cloud",
+          "tag": "AWS · DOCKER · CI/CD",
+          "h": "Cloud et CI/CD",
+          "p": "Architecture AWS, Docker et pipelines de mise en production sans étapes manuelles. Je peux aussi reprendre une infrastructure existante et la stabiliser."
         }
       ]
     },
@@ -307,7 +307,11 @@
       "mailSubject": "Demande de projet de {name}",
       "errName": "Merci d’indiquer votre nom.",
       "errEmail": "Merci d’indiquer une adresse email valide.",
-      "errMessage": "Merci d’écrire un court message."
+      "errMessage": "Merci d’écrire un court message.",
+      "noteDirect": "Votre message arrive directement dans ma boîte mail.",
+      "sending": "Envoi…",
+      "sent": "Message envoyé. Je réponds généralement sous 24 heures.",
+      "failed": "Le message n’a pas pu être envoyé. Vous pouvez m’écrire directement :"
     },
     "metaDesc": "Contacter Bilel Hedhli, ingénieur full-stack et lead technique à Tunis. Disponible pour des missions freelance, du lead technique et des projets AWS."
   },

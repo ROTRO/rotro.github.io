@@ -104,7 +104,7 @@ export default async function ContactPage({ params }: Props) {
                 </div>
               </div>
 
-              <ContactForm />
+              <ContactForm direct={Boolean(process.env.RESEND_API_KEY)} />
             </div>
           </div>
         </section>

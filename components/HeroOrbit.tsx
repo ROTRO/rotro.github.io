@@ -299,7 +299,9 @@ function Planet() {
   // the hero, whatever the aspect ratio.
   const radius = Math.max(viewport.width * 0.9, viewport.height * 1.3);
   uniforms.uRadius.value = radius;
-  uniforms.uCenter.value.set(viewport.width * 0.08, -viewport.height / 2 + viewport.height * 0.41 - radius);
+  // portrait screens are mostly text, so the limb sits lower there
+  const portrait = viewport.width < viewport.height;
+  uniforms.uCenter.value.set(viewport.width * 0.08, -viewport.height / 2 + viewport.height * (portrait ? 0.24 : 0.41) - radius);
 
   useFrame((state, delta) => {
     spin.current += delta * 0.012;
@@ -416,15 +418,20 @@ function NeuralNet({ pointer }: { pointer: React.MutableRefObject<THREE.Vector2>
     g.rotation.y += delta * 0.16;
     g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, 0.28 + pointer.current.y * 0.25, 0.04);
     g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, pointer.current.x * -0.18, 0.04);
-    g.position.y = viewport.height * 0.07 + Math.sin(state.clock.elapsedTime * 0.5) * 0.12;
+    g.position.y = baseY + Math.sin(state.clock.elapsedTime * 0.5) * 0.12;
     if (mat.current) mat.current.uniforms.uTime.value = state.clock.elapsedTime;
   });
 
   // right of the headline; scaled down on narrow viewports so it never crosses the copy
-  const scale = Math.min(viewport.width * 0.15, viewport.height * 0.27);
+  // On portrait screens there is no room beside the headline, so it sits
+  // smaller in the top-right corner, behind the scrim.
+  const portrait = viewport.width < viewport.height;
+  const scale = portrait ? viewport.width * 0.3 : Math.min(viewport.width * 0.15, viewport.height * 0.27);
+  const baseX = viewport.width * (portrait ? 0.24 : 0.27);
+  const baseY = viewport.height * (portrait ? 0.27 : 0.07);
 
   return (
-    <group ref={group} position={[viewport.width * 0.27, viewport.height * 0.07, 1.5]} scale={scale}>
+    <group ref={group} position={[baseX, baseY, 1.5]} scale={scale}>
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[edges, 3]} />
@@ -497,7 +504,7 @@ function Stars() {
   );
 }
 
-export default function HeroOrbit() {
+export default function HeroOrbit({ lite = false }: { lite?: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const pointer = useRef(new THREE.Vector2(0, 0));
   const [running, setRunning] = useState(true);
@@ -539,8 +546,8 @@ export default function HeroOrbit() {
     <div ref={wrapRef} className="cine__fx" aria-hidden="true">
       <Canvas
         frameloop={running ? 'always' : 'never'}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        dpr={lite ? 1 : [1, 1.5]}
+        gl={{ antialias: !lite, alpha: true, powerPreference: lite ? 'default' : 'high-performance' }}
         camera={{ position: [0, 0, 10], fov: 38, near: 0.1, far: 400 }}
       >
         <Stars />

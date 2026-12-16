@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t('homeTitle'),
       description: t('ogDescription'),
       url: localizedPath(locale, '/'),
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: SITE.personName }],
+      images: [{ url: `/api/og?locale=${locale}`, width: 1200, height: 630, alt: t('homeTitle') }],
       locale: locale === 'fr' ? 'fr_FR' : 'en_US',
       alternateLocale: locale === 'fr' ? ['en_US'] : ['fr_FR'],
     },
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       card: 'summary_large_image',
       title: t('homeTitle'),
       description: t('ogDescription'),
-      images: ['/og-image.jpg'],
+      images: [`/api/og?locale=${locale}`],
     },
     robots: { index: true, follow: true },
   };
