@@ -1,5 +1,5 @@
 /**
- * Hero backdrop for the hidden vaporwave theme (see VaporwaveMode): striped
+ * Hero backdrop for the hidden vaporwave theme (see HiddenThemes): striped
  * sunset sun, wireframe mountains, palm silhouettes and a neon grid floor.
  * Always in the DOM but `display: none` unless the theme is active.
  */

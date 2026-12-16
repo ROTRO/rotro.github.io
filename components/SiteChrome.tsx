@@ -12,7 +12,7 @@ import SmoothScroll from './SmoothScroll';
 import Preloader from './Preloader';
 import CommandPalette from './CommandPalette';
 import KonamiCode from './KonamiCode';
-import VaporwaveMode from './VaporwaveMode';
+import HiddenThemes from './HiddenThemes';
 import PageWipe from './PageWipe';
 import Spotlight from './Spotlight';
 import BackToTop from './BackToTop';
@@ -49,7 +49,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <SectionDots />
       <CommandPalette />
       <KonamiCode />
-      <VaporwaveMode />
+      <HiddenThemes />
       <PageWipe pathname={pathname} />
       <Spotlight />
       <BackToTop />

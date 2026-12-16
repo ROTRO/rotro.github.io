@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Space_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import { Space_Grotesk, IBM_Plex_Mono, Pixelify_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE, SITE_URL } from '@/lib/site';
 import { routing } from '@/i18n/routing';
@@ -20,6 +20,14 @@ const plexMono = IBM_Plex_Mono({
   weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
+});
+
+// Only used by the hidden pixel-art theme, so it is not preloaded.
+const pixelify = Pixelify_Sans({
+  subsets: ['latin'],
+  variable: '--font-pixel',
+  display: 'swap',
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -96,7 +104,7 @@ export default async function RootLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${spaceGrotesk.variable} ${plexMono.variable}`}>
+    <html lang={locale} className={`${spaceGrotesk.variable} ${plexMono.variable} ${pixelify.variable}`}>
       <body>
         <NextIntlClientProvider>
           {children}

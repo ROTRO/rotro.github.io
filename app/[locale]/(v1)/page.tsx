@@ -11,6 +11,7 @@ import { pageAlternates } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { PLATFORM_METRICS } from '@/lib/metrics';
 import VaporScene from '@/components/VaporScene';
+import PixelScene from '@/components/PixelScene';
 import LocalTime from '@/components/LocalTime';
 
 interface Props {
@@ -139,6 +140,7 @@ export default async function HomePage({ params }: Props) {
           <div className="cine__bg" aria-hidden="true">
             <span className="cine__planet" />
             <VaporScene />
+            <PixelScene />
           </div>
           <HeroFx />
           <div className="cine__meteors" aria-hidden="true"><span /><span /><span /></div>
